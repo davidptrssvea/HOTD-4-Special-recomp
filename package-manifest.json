@@ -6,12 +6,16 @@
       "sha256": "0599dc667c4f01b189bd9fe8b56dc7c865c150519f16dc5ec63e6ea91810e031"
     },
     {
+      "path": "LINUX.md",
+      "sha256": "ede4927cff941ba7e98c7f8ee501932860ef1298436082d556269877460e596e"
+    },
+    {
       "path": "README.md",
-      "sha256": "086a2c1b8c7dbdb1c3ef9c5b31351a896d2321e20e4b8d9bc6c83d998b394aec"
+      "sha256": "4c6acb07b7c9e78632ce4e6d32fa7bb6eaf5893bd11e4c92c340e47160f3f4c2"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "ffb699ef14821c8c3307d47055c9d3d6f59219a513db37efd482b07430ec42b9"
+      "sha256": "e6295c865a589424c8a45cfcf1e50a2699b92a2e63285c11f4eb7eeda08fe0c5"
     },
     {
       "path": "Setup.cmd",
@@ -23,7 +27,7 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "sha256": "abb5855b9c323ae77d5cbba658ca82b60dbe73a7590f8baa0099a153b8e95835"
+      "sha256": "84684e1a8ae64424008d7309c2cf7cb5c606d9d1da79020741aeda474a341e4e"
     },
     {
       "path": "source/LICENSE",
@@ -47,7 +51,7 @@
     },
     {
       "path": "source/lindberghrecomp/CMakeLists.txt",
-      "sha256": "83e3e6c22e4c6df6fd93ae63e6941ae35862dd080d06c68e11f72f7a8d4863c3"
+      "sha256": "bd8763361928293e74a45ee65598054909f801c4a3e3de1887e7edfaeb905512"
     },
     {
       "path": "source/lindberghrecomp/LICENSE",
@@ -203,7 +207,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/hle_gl_posix.c",
-      "sha256": "f9735c2ef74d9c458e3ba2bf74b8c7b2728d3bcf2aad543cf44c8f44696c281f"
+      "sha256": "7ffd9219a2c183f34054bdb40e00e423b0fd8eea70ee0f8e908d00ab66ae5e59"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/hle_glut.c",
@@ -259,7 +263,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/host_sdl.c",
-      "sha256": "d1d12a0d71b8060aaaeb5124ebb779a7905781ee624a6aa99603920f963720fa"
+      "sha256": "34a3e233515bafa5c0d416acd01c0efb4ab775fda0590db5c3ad8848a416ea5b"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/host_settings.c",
@@ -566,6 +570,10 @@
       "sha256": "fdb0e20414f722eda9250b1c14dd0fc39e98c1fe37f9d35c2ffdc7fc43fa6454"
     },
     {
+      "path": "tools/build_linux.py",
+      "sha256": "5e17ee50c02a09d69b06861be333cc5636f9011fdd52a1989b75074d3fdb3d1c"
+    },
+    {
       "path": "tools/build_support.py",
       "sha256": "74739ce2f9172ab2e02d9acfb8efc3781f66edd004dc5200fb1e0a1fda2a37bd"
     },
@@ -584,6 +592,10 @@
     {
       "path": "tools/menu_background.py",
       "sha256": "68d35fc49f4254f690f87b71b7a719c8c584ff016c6844d64aece8920ad4e3ef"
+    },
+    {
+      "path": "tools/play_linux.py",
+      "sha256": "6c32ef95ed86fe63382337b397bc44b858df3ef1adb611aef980ce28c4b379e8"
     },
     {
       "path": "tools/python_deps.py",
@@ -1470,6 +1482,10 @@
       "sha256": "9b250942ff775adc75a907dcc6a63ba7958c6640f85c8a0f453f31bcb7bd246a"
     },
     {
+      "path": "ui/hotd-game-library.ps1",
+      "sha256": "752eb02a1aa941c0282d70c4dbe6ce1a1526a60c349d8f0c0b132777df2cfab2"
+    },
+    {
       "path": "ui/hotd-update-version.txt",
       "sha256": "8cfbd610e98552e9b2a7aa571ba583b98e8df29adc6508c6ff519f6f2cec8f54"
     },
@@ -1484,10 +1500,6 @@
     {
       "path": "ui/hotd4-display.ps1",
       "sha256": "843f4e1730662181cf5dea834ca955d8be12460d6de1e3af4b057510a6ac85cb"
-    },
-    {
-      "path": "ui/hotd-game-library.ps1",
-      "sha256": "752eb02a1aa941c0282d70c4dbe6ce1a1526a60c349d8f0c0b132777df2cfab2"
     },
     {
       "path": "ui/hotd4-native-crosshair.cs",

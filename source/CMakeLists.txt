@@ -21,6 +21,8 @@ endif()
 # game per build tree: each is the app's libmain.so).
 
 set(LINDBERGH_GAMES "" CACHE STRING "games to build (empty: every one with lifted code)")
+set(LINDBERGH_GENERATED_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/games" CACHE PATH
+    "Directory containing each game's generated code")
 
 # Native Vulkan by default on macOS and Android/Quest; -DLINDBERGH_RENDERER=OPENGL
 # builds the OpenGL renderer. (lindberghrecomp keeps the same default when built
@@ -37,7 +39,7 @@ add_subdirectory(lindberghrecomp)
 
 function(lindbergh_game id)
     set(src "${CMAKE_CURRENT_SOURCE_DIR}/games/${id}/src")
-    set(gen "${CMAKE_CURRENT_SOURCE_DIR}/games/${id}/generated")
+    set(gen "${LINDBERGH_GENERATED_ROOT}/${id}/generated")
     file(GLOB lifted "${gen}/recomp_funcs_*.c")
     if(NOT lifted OR NOT EXISTS "${gen}/recomp_imports.h")
         message(STATUS "${id}: no lifted code in ${gen} yet, not built. See the README.")
@@ -92,7 +94,7 @@ function(lindbergh_game id)
     if(id STREQUAL "hotd4sp" AND LINDBERGH_RENDERER STREQUAL "OPENGL")
         target_compile_definitions(${id} PRIVATE HOTD4SP_SHADER_COMPAT)
     endif()
-    if(id STREQUAL "hotd4sp" AND WIN32 AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    if(id STREQUAL "hotd4sp" AND (WIN32 OR LINDBERGH_LINUX) AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
         if(NOT LINDBERGH_OPENXR)
             # Setup leaves the global release flags empty for the large lifted units.
             # Optimize the native desktop runtime and GL thunks without changing the lifted code.
@@ -100,7 +102,9 @@ function(lindbergh_game id)
         endif()
         set_source_files_properties(${lifted} PROPERTIES COMPILE_OPTIONS "-O1")
         # Special's CRI/MMX decoder unit; shared SSE2 helpers avoid scalar lane loops.
-        set_source_files_properties("${gen}/recomp_funcs_0087.c" PROPERTIES COMPILE_OPTIONS "-O2" COMPILE_DEFINITIONS RECOMP_MMX_SSE2)
+        if(WIN32 OR CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+            set_source_files_properties("${gen}/recomp_funcs_0087.c" PROPERTIES COMPILE_OPTIONS "-O2" COMPILE_DEFINITIONS RECOMP_MMX_SSE2)
+        endif()
     endif()
     lindbergh_runtime(${id} "${gen}")
     if(ANDROID AND LINDBERGH_VULKAN_OFFSCREEN)
