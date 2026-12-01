@@ -2,6 +2,21 @@
 
 Download and extract [HOTD4SP-Local-Builder-v1.1.12-linux.1.zip](https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/tag/v1.1.12-linux.1). Run the builder from the extracted ZIP folder.
 
+## Required arcade dump
+
+Use the extracted **HOTD4 Special** arcade dump. Point `--dump` at the folder containing `elf/hod4M.elf` and the complete `fs/` data folder.
+
+```text
+hotd4sp/
+├── elf/
+│   └── hod4M.elf
+└── fs/
+```
+
+Regular HOTD4 uses the same executable filename. The Special builder checks the SHA-256 of Special’s own executable. [HOTD4 Special executable checksum](https://github.com/davidptrssvea/HOTD-4-Special-recomp/blob/v1.1.12-linux.1/tools/elf-variants.json)
+
+## Build on Linux
+
 The Linux builder uses Python 3.11 or newer, SDL2, OpenGL and OpenAL. The commands below show the setup on Ubuntu or Debian.
 
 ```sh
