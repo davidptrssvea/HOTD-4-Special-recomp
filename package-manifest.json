@@ -11,7 +11,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "74bdb9b1a5cc5ae18578d5daf0f4983c7a67a676e3c200f1e62c633e591579f0"
+      "sha256": "1f7d4671407586d288c3bab88f2db9c789357c41c520f6bf5812a575c7d1a8d7"
     },
     {
       "path": "Setup.cmd",
@@ -287,7 +287,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/hud_widen.c",
-      "sha256": "950a231e0bfc2a68c02f69c64886a49e5e176b7566004d239937a756255a5d3a"
+      "sha256": "faf81983d194b267f138496331f3c30fc550a5530370812bcf450a28c3571f73"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/input_options.h",
@@ -299,7 +299,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/lindbergh_rt.h",
-      "sha256": "3dcf8ff42ef6fb85714d7afde77f491e3d09dec847bd4f4688a73e99680c3688"
+      "sha256": "c80565fac9f3c3d47367f6698368b1a75c95c009257a2d2be06ea3b94e25c617"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/mouse_shake.h",
@@ -359,7 +359,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/stereo.c",
-      "sha256": "e577ca722cbded8548951fa91ef17783d4cc38875144385d2d5d9277b478dfe3"
+      "sha256": "5c91c6fedbb1575e365d0a1871dd69dfded7affb1df8807844686d612641cd44"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/stereo.h",
@@ -1471,7 +1471,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "ebd07ccdc64bb8b07ec66cbd987b6827627f1fda125c9e12a44a81dd407e9f1d"
+      "sha256": "8aeac2fb2bc647d1da541741f3a05374a76dce434d3bd88345e66afa2dc9d3c4"
     },
     {
       "path": "ui/hotd-update.ps1",

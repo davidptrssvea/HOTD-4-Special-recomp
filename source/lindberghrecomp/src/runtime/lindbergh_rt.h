@@ -322,6 +322,7 @@ float      hud_custom_scale(void);
 void       hud_set_custom_scale(float scale);
 int        hud_custom_render_env(int id);
 int        hud_custom_draw_viewport(int viewport[4]);
+int        hud_ammo_effect_viewport(int viewport[4]);
 int        host_window_open(const char *title);
 int        host_gl_context(void);
 void       host_pump(void);

@@ -2016,8 +2016,13 @@ static void fix_query(CPU *c, int k)
 
 static void exec(CPU *c, HleId id, HleHandler fn)
 {
+    static int effect_viewport[4], effect_active;
     int k = cls(id)->kind;
     if (!transform_call(c, id, hle_name(id))) {
+        // The flash and smoke are immediate-mode draws, unlike the indexed
+        // magazine. Apply its viewport only for this primitive.
+        if (k == K_BEGIN && g_wide && g_wide_default_w && !g_flat)
+            effect_active = hud_ammo_effect_viewport(effect_viewport);
         if (k == K_VERTEX && g_wide_bar_vertex && !strcmp(hle_name(id), "glVertex3f")) {
             float x = argf(c, 0);
             if (g_wide_bar_vertex == 1) {
@@ -2036,6 +2041,10 @@ static void exec(CPU *c, HleId id, HleHandler fn)
         fn(c);
     }
     if (k == K_END) {
+        if (effect_active) {
+            glViewport(effect_viewport[0],effect_viewport[1],effect_viewport[2],effect_viewport[3]);
+            effect_active = 0;
+        }
         g_wide_bar_vertex = 0;
         g_wide_fade_probe = g_wide_fade_black = g_wide_fade_drop = 0;
     }

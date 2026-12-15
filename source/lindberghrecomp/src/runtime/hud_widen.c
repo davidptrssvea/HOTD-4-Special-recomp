@@ -93,11 +93,12 @@ static int route_layout_active(void)
     return g_route_frame == g_frame && g_render_env == HUD_PLAYER_SPRITES;
 }
 static int (*g_anchored)(void);
-int hud_custom_draw_viewport(int viewport[4])
+static int panel_viewport(int viewport[4], int effect)
 {
     /* The ammunition models are drawn as indexed geometry in the separate
      * player UI pass. Scale them in screen space, around the player's edge. */
     int special=g_render_env==0x10010;
+    if (effect && !special) return 0;
     if (!special && (route_layout_active() || g_render_env != HUD_PLAYER_SPRITES || g_hud_scale <= 0 || g_hud_scale == 1))
         return 0;
 
@@ -117,6 +118,10 @@ int hud_custom_draw_viewport(int viewport[4])
     if (special) {
         float k;
         if (!stereo_wide(NULL, NULL, &k) || stereo_flat_frame() || !clip_w) return 0;
+        // Particle billboards sit at the magazine depth on the outer lanes.
+        // CellSprite labels use identity modelview and already have an anchor.
+        if (effect && (k >= 0.99999f || modelview[14] > -20.f || modelview[14] < -70.f ||
+                       fabsf(clip_x/clip_w) < 0.38f || fabsf(clip_x/clip_w) > 0.88f)) return 0;
         int direction = signbit(clip_x) == signbit(clip_w) ? 1 : -1;
         memcpy(viewport, vp, sizeof vp);
         float scale=hud_custom_scale(); if(scale<=0)scale=1;
@@ -133,6 +138,9 @@ int hud_custom_draw_viewport(int viewport[4])
                vp[1] + (int)lroundf((vp[3] - height) * 0.03f), width, height);
     return 1;
 }
+
+int hud_custom_draw_viewport(int viewport[4]) { return panel_viewport(viewport,0); }
+int hud_ammo_effect_viewport(int viewport[4]) { return panel_viewport(viewport,1); }
 
 /* the layout's own coordinates, when it was positioned for a smaller frame
  * than it is drawn into: NDC x -> lx x + lox, y -> ly y + loy, applied to quads
