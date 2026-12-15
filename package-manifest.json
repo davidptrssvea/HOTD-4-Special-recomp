@@ -1475,7 +1475,7 @@
     },
     {
       "path": "ui/hotd-update.ps1",
-      "sha256": "6492073d1ca601ea856309cd561a2b0d4928f300c5369130821cd04fc77d2f48"
+      "sha256": "38cf0a4c4ef89906d2f0a6dc6744ccc32bb721d627142f4d6156db17e7bc8e46"
     },
     {
       "path": "ui/hotd4-controls.ps1",
