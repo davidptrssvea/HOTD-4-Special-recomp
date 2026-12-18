@@ -294,7 +294,7 @@ function Show-Hotd4SPStartMenu {
                         <ComboBox Height="36" Margin="0,4,0,6" Name="Gun2"/>
                         <Label Content="Anti-Aliasing" Foreground="#F0EFEB" FontSize="15" Padding="0" Target="{Binding ElementName=AntiAliasing}"/>
                         <ComboBox Height="36" Margin="0,4,0,8" Name="AntiAliasing"/>
-                        <Label Content="V-Sync" Foreground="#F0EFEB" FontSize="15" Padding="0" Target="{Binding ElementName=VSync}"/>
+                        <DockPanel><CheckBox DockPanel.Dock="Right" Name="LowLatency" Content="Low Latency Mode" Foreground="#F0EFEB" VerticalAlignment="Center" ToolTip="Sample controls again just before the game reads them. Desktop only. Restart the game to apply."/><Label Content="V-Sync" Foreground="#F0EFEB" FontSize="15" Padding="0" Target="{Binding ElementName=VSync}"/></DockPanel>
                         <ComboBox Height="36" Margin="0,4,0,8" Name="VSync" ToolTip="Desktop display synchronization. Restart the game to apply. VR uses headset timing."/>
                         <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,5,0">
@@ -373,7 +373,7 @@ function Show-Hotd4SPStartMenu {
 
     $controls = @{}
     foreach ($name in 'MainPage','ChapterPage','OptionsPage','Arcade','Chapters','Options','Quit','ChapterList','Performance720p',
-            'Gun1Label','SoloPlayer','SoloPlayerHint','GameplayPage','GameplayOpen','HomeMode','OffscreenReload','BloodSplatter','FreePlay','MuteCreditSounds','SaveGameplay','GameplayBack','Gun2Label','BindingsPage','BindingsOpen','BindingsList','BindingsStatus','SaveBindings','BindingsBack','ResetBindings','CancelBinding','ControlSummary','ControlSummaryList','ChapterHelp','AaGuide','PlayLogged','CrosshairEnabled','Anisotropy','Volume','MouseGrab','LeaveReload','InputGuide','InputPage','InputOptions','Framing','InputMode','GeneralInputHelp','KeyboardHelp','CoopGuide','Gun1','Gun2','AntiAliasing','VSync','Aspect','MouseSpeed','MouseSmoothing','SaveInput','InputBack','ChapterBack','OptionsBack','SaveOptions','Resolution','DisplayMode','Hud','CrosshairStyle','CrosshairSize','CrosshairColor','CrosshairPreview','CrosshairPreviewImage','CrosshairPreviewLabel','Sinden','SindenWidth','SindenFrame','SindenInner','Hint') {
+            'Gun1Label','SoloPlayer','SoloPlayerHint','GameplayPage','GameplayOpen','HomeMode','OffscreenReload','BloodSplatter','FreePlay','MuteCreditSounds','SaveGameplay','GameplayBack','Gun2Label','BindingsPage','BindingsOpen','BindingsList','BindingsStatus','SaveBindings','BindingsBack','ResetBindings','CancelBinding','ControlSummary','ControlSummaryList','ChapterHelp','AaGuide','PlayLogged','CrosshairEnabled','Anisotropy','Volume','MouseGrab','LeaveReload','InputGuide','InputPage','InputOptions','Framing','InputMode','GeneralInputHelp','KeyboardHelp','CoopGuide','Gun1','Gun2','AntiAliasing','VSync','LowLatency','Aspect','MouseSpeed','MouseSmoothing','SaveInput','InputBack','ChapterBack','OptionsBack','SaveOptions','Resolution','DisplayMode','Hud','CrosshairStyle','CrosshairSize','CrosshairColor','CrosshairPreview','CrosshairPreviewImage','CrosshairPreviewLabel','Sinden','SindenWidth','SindenFrame','SindenInner','Hint') {
         $controls[$name] = $window.FindName($name)
     }
 
@@ -476,6 +476,8 @@ function Show-Hotd4SPStartMenu {
         MouseSpeed = (Join-Path $RecompDir 'mouse-speed.txt')
         MouseSmoothing = (Join-Path $RecompDir 'mouse-smoothing.txt')
     }
+    $latencyPath = Join-Path $RecompDir 'low-latency.txt'
+    $controls.LowLatency.IsChecked = [IO.File]::Exists($latencyPath) -and [IO.File]::ReadAllText($latencyPath).Trim() -eq '1'
     $inputDefaults = @{ Framing='0'; InputMode='1'; Gun1='auto'; Gun2='disabled'; AntiAliasing='4'; VSync='0'; Aspect='16:9'; MouseSpeed='1.00'; MouseSmoothing='0' }
     $inputDefaults.InputMode = if([int]$spIni.raw_mouse){'1'}else{'0'}
     $inputDefaults.AntiAliasing = [string]$spIni.aa
@@ -749,6 +751,7 @@ function Show-Hotd4SPStartMenu {
     $controls.InputOptions.Add_Click({ & $showPage 'InputPage' })
     $controls.InputBack.Add_Click({ & $showPage 'OptionsPage' })
     $controls.SaveInput.Add_Click({
+        [IO.File]::WriteAllText((Join-Path $RecompDir 'low-latency.txt'),[string][int]$controls.LowLatency.IsChecked)
         foreach($field in @($inputFields | Where-Object { $_ -ne 'Aspect' })) {
             $selected = [string]$controls[$field].SelectedItem.Tag
             if ($field -in 'MouseSpeed','MouseSmoothing' -and $selected -eq $inputState[$field]) { continue }

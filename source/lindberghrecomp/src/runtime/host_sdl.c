@@ -859,8 +859,34 @@ static void cabinet_p2_test(void)
     } else if (g_frame % 40u < 20u) g_auto |= CAB_P2_TRIGGER;
 }
 
+/* Poll again just before the first JVS sample of each frame. Keep the
+   normal window pump for menus and focus. Only the SDL owner polls events. */
+static void pump(void);
+static SDL_threadID input_owner;
+static int low_latency_enabled(void)
+{
+#if defined(_WIN32) && !defined(LINDBERGH_OPENXR) && !defined(LINDBERGH_VULKAN)
+    static int enabled = -1;
+    if (enabled < 0) {
+        enabled = env_int("LINDBERGH_LOW_LATENCY",0) == 1;
+#ifdef HOTD4_DESKTOP_PAUSE
+        char value[16];
+        if (input_read("low-latency.txt",value,sizeof value)) enabled = !strcmp(value,"1");
+#endif
+    }
+    return enabled;
+#else
+    return 0;
+#endif
+}
+
 void host_cabinet_input(CabinetInput *out)
 {
+    static unsigned sampled = ~0u;
+    if (low_latency_enabled() && input_owner == SDL_ThreadID() && sampled != g_frame) {
+        sampled = g_frame;
+        pump();
+    }
     cabinet_autostart();
     cabinet_script();
     double w = g_win.w ? g_win.w : DEFAULT_W, h = g_win.h ? g_win.h : DEFAULT_H;
@@ -1056,6 +1082,7 @@ static void raw_mouse_publish(void)
 static void pump(void)
 {
     SDL_Event e;
+    if (!input_owner) input_owner = SDL_ThreadID();
     fake_keys();
     while (SDL_PollEvent(&e)) {
         switch (e.type) {

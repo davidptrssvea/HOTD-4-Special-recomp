@@ -1,3 +1,7 @@
-# HOTD4 Special v1.1.14
+# HOTD4 Special v1.1.15
 
-The Windows desktop widescreen view now applies the ammunition counter's position and HUD scale to the corresponding flash and smoke effects for both players (#6). The new adjustment skips the original 4:3 view, flat scenes and world effects.
+**Low Latency Mode** is now available on Windows desktop. Open the launcher's input settings, tick **Low Latency Mode** next to V-Sync, save and restart the game. The choice is saved and defaults to off. VR timing is unchanged.
+
+The runtime checks for fresh input just before the game reads the cabinet controls. Median time from a scheduled simulated mouse press to that read fell from **18.3 ms to 9.8 ms** in our local test (87 presses with the mode off, 88 with it on, targeting 60 fps). This measures software input timing only. Physical light gun and display latency are outside the test.
+
+Use the built-in updater or download the Local Builder ZIP. You still need your own arcade dump.

@@ -11,7 +11,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "1f7d4671407586d288c3bab88f2db9c789357c41c520f6bf5812a575c7d1a8d7"
+      "sha256": "7aff1207039174a362a96a5f68ee8afd89d50edf6d9dee367d27b0e5fcc6c9a8"
     },
     {
       "path": "Setup.cmd",
@@ -259,7 +259,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/host_sdl.c",
-      "sha256": "d1d12a0d71b8060aaaeb5124ebb779a7905781ee624a6aa99603920f963720fa"
+      "sha256": "1cf8a8360dae6f10b9ae53fd8815e9be4b8c3b57e1f0090835a595a69e622687"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/host_settings.c",
@@ -1471,7 +1471,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "8aeac2fb2bc647d1da541741f3a05374a76dce434d3bd88345e66afa2dc9d3c4"
+      "sha256": "6e17b4d1d7969e85bef05c1d4946e761017b7d031c6ccdeeeb8dfdcde149d9b5"
     },
     {
       "path": "ui/hotd-update.ps1",
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "540a3d216fc5c9ee46537a1919debd40417083ca8dfafbfe2d92261ebf5fd02d"
+      "sha256": "017962558cb1d309a550218fb71e703aee1218cd22b6948e5ecc3865344e39e1"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",
