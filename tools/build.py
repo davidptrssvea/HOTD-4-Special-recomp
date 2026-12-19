@@ -33,6 +33,36 @@ def find_dump(path):
     raise ValueError('Select the extracted HOTD4 Special folder containing elf/hod4M.elf and fs.')
 
 
+def runtime_dlls(executables, bin):
+    dlls = {}
+    pending = list(executables)
+    seen = set()
+    system = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'System32'
+    while pending:
+        file = pending.pop()
+        text = subprocess.check_output(
+            [str(bin / 'objdump.exe'), '-p', str(file)], text=True, errors='replace')
+        names = re.findall(r'DLL Name:\s*(\S+)', text)
+        # sdl2-compat dynamically loads SDL3, so objdump cannot report this
+        # dependency. Use the SDL3 from the same toolchain as SDL2.
+        if file.name.lower() == 'sdl2.dll' and re.search(rb'sdl3\.dll|s\x00d\x00l\x003\x00\.\x00d\x00l\x00l\x00', file.read_bytes(), re.I):
+            if not (bin / 'SDL3.dll').is_file():
+                raise ValueError('The SDL2 compatibility layer needs SDL3.dll in the tool cache. Run Setup again to repair the build tools.')
+            names.append('SDL3.dll')
+        for name in names:
+            key = name.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            dependency = bin / name
+            if dependency.is_file():
+                dlls[name] = dependency
+                pending.append(dependency)
+            elif not (system / name).is_file() and not key.startswith(('api-ms-', 'ext-ms-')):
+                raise ValueError('Unresolved DLL: ' + name)
+    return dlls
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dump', required=True)
@@ -97,22 +127,7 @@ def main():
              '-DCMAKE_MAKE_PROGRAM=' + str(bin / 'ninja.exe'), '-DCMAKE_PREFIX_PATH=' + str(bin.parent)])
         run([bin / 'cmake.exe', '--build', build, '--target', 'hotd4sp', '--parallel', max(1, min(a.jobs, 16))])
         builds[name] = build / 'hotd4sp.exe'
-    dlls = {}
-    pending = list(builds.values())
-    seen = set()
-    system = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'System32'
-    while pending:
-        text = subprocess.check_output([str(bin / 'objdump.exe'), '-p', str(pending.pop())], text=True, errors='replace')
-        for name in re.findall(r'DLL Name:\s*(\S+)', text):
-            if name.lower() in seen:
-                continue
-            seen.add(name.lower())
-            dependency = bin / name
-            if dependency.is_file():
-                dlls[name] = dependency
-                pending.append(dependency)
-            elif not (system / name).is_file() and not name.lower().startswith(('api-ms-', 'ext-ms-')):
-                raise ValueError('Unresolved DLL: ' + name)
+    dlls = runtime_dlls(builds.values(), bin)
     app = out / 'HOTD4SP_Recomp'
     app.mkdir(parents=True, exist_ok=True)
     for name, file in builds.items():

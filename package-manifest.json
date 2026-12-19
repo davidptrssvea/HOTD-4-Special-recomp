@@ -7,7 +7,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b49fad74f0eeb1ab11921e9ab83155dee02cfd04e7802a31d076dcf2c3343722"
+      "sha256": "cb3d5f521c2306c24865830ea1687645bf8f6a778b1189cb95eff1c6d7599fc3"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -19,7 +19,7 @@
     },
     {
       "path": "setup.ps1",
-      "sha256": "0e13cb708cc657e363564ea2d8251e0f9166e345db2bde17c7d99d6a414fb89d"
+      "sha256": "2ba4e3a58ab93c568b8a11dc5cab674e6b71bb09b9e0bfea2d733eee1420b386"
     },
     {
       "path": "source/CMakeLists.txt",
@@ -563,7 +563,7 @@
     },
     {
       "path": "tools/build.py",
-      "sha256": "fdb0e20414f722eda9250b1c14dd0fc39e98c1fe37f9d35c2ffdc7fc43fa6454"
+      "sha256": "edc3ba728648be139fffc8fe0a027bc7fe51e528022abe1bd89dcb34de58b214"
     },
     {
       "path": "tools/build_support.py",
@@ -595,7 +595,7 @@
     },
     {
       "path": "tools/setup_support.ps1",
-      "sha256": "2c42b211a08173056786b0214335af752be9765bf23b202bf3bcb951d7108cde"
+      "sha256": "08d96f9c89ef98e3929ef431745d8b8f88b661d4f12db3581081410590b66011"
     },
     {
       "path": "ui/Launcher.cs",
