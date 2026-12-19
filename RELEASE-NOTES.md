@@ -1,7 +1,9 @@
-# HOTD4 Special v1.1.15
+# HOTD4 Special v1.1.16
 
-**Low Latency Mode** is now available on Windows desktop. Open the launcher's input settings, tick **Low Latency Mode** next to V-Sync, save and restart the game. The choice is saved and defaults to off. VR timing is unchanged.
+- Fixes the OpenXR setup error reporting that `mingw-w64-x86_64-openxr-sdk` could not be found. Setup verifies the archived MINGW64 SDK 1.1.62-1 by size and SHA-256 before installing it. A complete existing SDK is reused.
+- Includes SDL3 when the SDL2 compatibility layer loads it dynamically, so the game can start without the toolchain on PATH.
 
-The runtime checks for fresh input just before the game reads the cabinet controls. Median time from a scheduled simulated mouse press to that read fell from **18.3 ms to 9.8 ms** in our local test (87 presses with the mode off, 88 with it on, targeting 60 fps). This measures software input timing only. Physical light gun and display latency are outside the test.
 
-Use the built-in updater or download the Local Builder ZIP. You still need your own arcade dump.
+For a new VR installation, download the Local Builder ZIP, extract it, run **Setup.cmd**, and choose **Yes** for OpenXR. To add VR to an existing desktop installation, run the new Setup with your original dump and select the existing installation folder. A compatible headset and an active OpenXR runtime are required to play in VR.
+
+Existing VR installations can use the built-in updater. No game files are included.
