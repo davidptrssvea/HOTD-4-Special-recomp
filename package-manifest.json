@@ -7,7 +7,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "cb3d5f521c2306c24865830ea1687645bf8f6a778b1189cb95eff1c6d7599fc3"
+      "sha256": "d816f57417ac80a0a57c71b2103b998e190db5f9f362fa76b00cc59606249341"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "017962558cb1d309a550218fb71e703aee1218cd22b6948e5ecc3865344e39e1"
+      "sha256": "879ea6fc9876e65f3930ecd9dd2782175561a3db54656cc35f4e29131367ccf2"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",
