@@ -316,6 +316,82 @@ static void h_aim_normalize(CPU *c)
     L_082F7494(c);
 }
 
+#if !defined(LINDBERGH_OPENXR) && !defined(LINDBERGH_VULKAN)
+extern HleHandler dispatch_lifted(uint32_t va);
+/* Sofdec draws up to two movies. Only their planar textures should
+ * sample the last texel instead of blending U/V with a black border.
+ * The renderer sets GL_CLAMP again at draw time, after allocation. */
+static HleHandler movie_create, movie_destroy, original_tex_parameter;
+static struct { uint32_t display; GLuint plane[3]; } movie_slots[2];
+
+static void forget_movie(uint32_t display)
+{
+    for (unsigned i = 0; i < 2; ++i)
+        if (movie_slots[i].display == display) movie_slots[i].display = 0;
+}
+
+static void h_movie_create(CPU *c)
+{
+    uint32_t display = A32(0);
+    forget_movie(display);
+    push32(c, rd32(c->esp - 4));
+    movie_create(c);
+    /* MlSfdDisplay has U and V surfaces at +0xc/+0x10 only for YUV.
+     * The next three fields hold the corresponding GL texture names. */
+    if (!rd32(display + 0xc) || !rd32(display + 0x10)) return;
+    for (unsigned i = 0; i < 2; ++i) {
+        if (movie_slots[i].display) continue;
+        movie_slots[i].display = display;
+        for (unsigned j = 0; j < 3; ++j)
+            movie_slots[i].plane[j] = rd32(display + 0x14 + 4*j);
+        break;
+    }
+}
+
+static void h_movie_destroy(CPU *c)
+{
+    forget_movie(A32(0));
+    push32(c, rd32(c->esp - 4));
+    movie_destroy(c);
+}
+
+static void h_movie_wrap(CPU *c)
+{
+    if ((movie_slots[0].display || movie_slots[1].display) &&
+        A32(0) == GL_TEXTURE_2D && A32(2) == GL_CLAMP &&
+        (A32(1) == GL_TEXTURE_WRAP_S || A32(1) == GL_TEXTURE_WRAP_T)) {
+        GLint bound = 0;
+        glGetIntegerv(GL_TEXTURE_BINDING_2D, &bound);
+        for (unsigned i = 0; bound && i < 2; ++i) {
+            if (!movie_slots[i].display) continue;
+            for (unsigned j = 0; j < 3; ++j) {
+                if (movie_slots[i].plane[j] != (GLuint)bound) continue;
+                glTexParameteri(GL_TEXTURE_2D, A32(1), GL_CLAMP_TO_EDGE);
+                return;
+            }
+        }
+    }
+    original_tex_parameter(c);
+}
+
+static void install_movie_edges(void)
+{
+    /* Stripped Special ELF: MlSfdDisplay::CreateTexture / DestroyTexture. */
+    uint32_t create = 0x083077e4u;
+    uint32_t destroy = 0x08307362u;
+    movie_create = create ? dispatch_lifted(create) : NULL;
+    movie_destroy = destroy ? dispatch_lifted(destroy) : NULL;
+    original_tex_parameter = g_hle_handlers[HLE_glTexParameteri];
+    if (movie_create && movie_destroy && original_tex_parameter &&
+        guest_override_va("Sofdec texture creation", create, h_movie_create) &&
+        guest_override_va("Sofdec texture release", destroy, h_movie_destroy))
+        g_hle_handlers[HLE_glTexParameteri] = h_movie_wrap;
+    else
+        fprintf(stderr, "[movie] edge sampling fix unavailable\n");
+}
+
+#endif
+
 static void install_desktop_hooks(void)
 {
     for (unsigned i = 0; i < HLE_COUNT; ++i) {
@@ -629,6 +705,7 @@ int main(int argc, char **argv)
     install_shared_hooks();
 #endif
 #if defined(_WIN32) && !defined(LINDBERGH_OPENXR) && !defined(LINDBERGH_VULKAN)
+    install_movie_edges();
     install_desktop_hooks();
     if (gameplay_special_home_mode()) {
         guest_override_va("Special individual lives", 0x080c1396u, h_home_damage);
