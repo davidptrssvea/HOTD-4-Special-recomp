@@ -7,11 +7,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "d816f57417ac80a0a57c71b2103b998e190db5f9f362fa76b00cc59606249341"
+      "sha256": "438290a33a032fdf80aa42c614b7e7a9b68149e2ad99e290b3dce51e1be84ce7"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "e077ba2bb28e785ff4e562e00875616c9be436079c34fd653b1484b4d5231104"
+      "sha256": "c0df7e5acea5ddbd8b5c37456efc15f2fb2ccd3dda99baed8c9c18fc63939ab2"
     },
     {
       "path": "Setup.cmd",
@@ -19,7 +19,7 @@
     },
     {
       "path": "setup.ps1",
-      "sha256": "2ba4e3a58ab93c568b8a11dc5cab674e6b71bb09b9e0bfea2d733eee1420b386"
+      "sha256": "4255c849ed02f5cb2f901f2b2a256f020147327d5d8682565c31b398c03e54c3"
     },
     {
       "path": "source/CMakeLists.txt",
@@ -563,7 +563,7 @@
     },
     {
       "path": "tools/build.py",
-      "sha256": "edc3ba728648be139fffc8fe0a027bc7fe51e528022abe1bd89dcb34de58b214"
+      "sha256": "91d642500da54ceae67b0362e1b1fa4d03fd28cade5684ab3ffa22bd2c9fcc4b"
     },
     {
       "path": "tools/build_support.py",
@@ -591,7 +591,7 @@
     },
     {
       "path": "tools/setup_paths.ps1",
-      "sha256": "63432d3155bba6dfd6787289b4acce991a530b58ee0ac5a161f2a6b1198f537c"
+      "sha256": "ad422185717077331d8c8bb7a101a12321d86069b05d9c5eb6f0e603bdf5bc07"
     },
     {
       "path": "tools/setup_support.ps1",
@@ -1471,7 +1471,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "b74fb76b23a4ef35e59caabc14e67b8d1bceec74cfec258cc32fcc609edcb1ab"
+      "sha256": "293519be293caa0887518ef11fdc219b6dd10f52be8f492a4ea8575dbfc12027"
     },
     {
       "path": "ui/hotd-update.ps1",
@@ -1487,7 +1487,7 @@
     },
     {
       "path": "ui/hotd-game-library.ps1",
-      "sha256": "752eb02a1aa941c0282d70c4dbe6ce1a1526a60c349d8f0c0b132777df2cfab2"
+      "sha256": "a338418f8baa8a250f5b75e31db9e4a7c56e723ba00cc28329bc3419947274e6"
     },
     {
       "path": "ui/hotd4-native-crosshair.cs",
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "879ea6fc9876e65f3930ecd9dd2782175561a3db54656cc35f4e29131367ccf2"
+      "sha256": "7fad24b6c5f6d76b66d5b7536934a66cc0618755a9280393ba21b5c67eed279f"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",

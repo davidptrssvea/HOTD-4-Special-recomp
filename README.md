@@ -126,3 +126,9 @@ Manual Setup remembers your last successfully used **arcade dump** and **install
 Folder history is stored locally in `%LOCALAPPDATA%\HOTD-Setup\Normal.json`, `Special.json` or `EX.json`. It contains paths only. A deleted/moved dump can be replaced using Browse; a corrupt history file falls back to the usual defaults. Settings and cabinet saves remain in your installed game folder.
 
 Press **Start** (default **1 / Enter**) to skip **Gameplay Advice**. A single press is retained if native loading is still busy; the game performs its original script/resource cleanup. Existing story, boss and ending skips are retained.
+
+## Portable installation on Windows
+
+Run **Setup.cmd**, select the extracted game dump and a writable destination, then check **Portable installation**. For unattended setup, pass `-Portable` with `-DumpPath` and `-InstallDir`. Keep the entire installation folder together, including `portable.flag` and `Local`. Start the installed launcher after moving the folder. The portable game library is separate from the Windows library. Use Locate again for games on other drives if their drive letters change.
+
+Setup may use temporary files, logs and build tools on the host computer.

@@ -31,7 +31,7 @@ function Show-Hotd4SPStartMenu {
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Surface" Background="{TemplateBinding Background}"
+                        <Border x:Name="Surface" CornerRadius="8" Background="{TemplateBinding Background}"
                                 BorderBrush="#80585960" BorderThickness="1">
                             <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -39,15 +39,15 @@ function Show-Hotd4SPStartMenu {
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Surface" Property="Background" Value="#D77A2127"/>
-                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FA745C"/>
+                                <Setter TargetName="Surface" Property="Background" Value="#D773401D"/>
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FFB14F"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Surface" Property="Background" Value="#D77A2127"/>
-                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FA745C"/>
+                                <Setter TargetName="Surface" Property="Background" Value="#D773401D"/>
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FFB14F"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Surface" Property="Background" Value="#A13936"/>
+                                <Setter TargetName="Surface" Property="Background" Value="#AE551C"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -106,7 +106,7 @@ function Show-Hotd4SPStartMenu {
                                 <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter TargetName="FocusBorder" Property="BorderBrush" Value="#FA745C"/>
+                                <Setter TargetName="FocusBorder" Property="BorderBrush" Value="#FFB14F"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -124,7 +124,7 @@ function Show-Hotd4SPStartMenu {
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="Item" Property="Background" Value="#7A2127"/>
+                                <Setter TargetName="Item" Property="Background" Value="#73401D"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -176,10 +176,10 @@ function Show-Hotd4SPStartMenu {
                     <TextBlock FontSize="24" FontWeight="SemiBold" Text="THE HOUSE OF THE"/>
                     <StackPanel Orientation="Horizontal" Margin="0,-5,0,16">
                         <TextBlock FontSize="58" FontWeight="Black" Text="DEAD"/>
-                        <TextBlock FontSize="58" FontWeight="Black" Text="4" Foreground="#F07460" Margin="17,0,0,0"/>
-                        <TextBlock Text="SPECIAL" Foreground="#E8B66D" FontSize="18" VerticalAlignment="Bottom" Margin="12,0,0,18"/>
+                        <TextBlock FontSize="58" FontWeight="Black" Text="4" Foreground="#FFB14F" Margin="17,0,0,0"/>
+                        <TextBlock Text="SPECIAL" Foreground="#FFB14F" FontSize="18" VerticalAlignment="Bottom" Margin="12,0,0,18"/>
                     </StackPanel>
-                    <Rectangle Height="2" Fill="#BA383C" Width="66" HorizontalAlignment="Left" Margin="0,0,0,22"/>
+                    <Rectangle Height="2" Fill="#AE551C" Width="66" HorizontalAlignment="Left" Margin="0,0,0,22"/>
 
                     <StackPanel Name="MainPage">
                         <Button Name="Arcade" Content="Play Arcade"/>
@@ -287,7 +287,7 @@ function Show-Hotd4SPStartMenu {
                                   ToolTip="Choose the arcade view whose height stays visible. Both options extend the sides to 16:9."/>
                         <Label Content="Input Mode" Foreground="#F0EFEB" FontSize="15" Padding="0" Target="{Binding ElementName=InputMode}"/>
                         <ComboBox Height="36" Margin="0,4,0,6" Name="InputMode"/>
-                        <TextBlock Name="KeyboardHelp" Text="Keyboard mode: P1 arrows + Right Ctrl / Right Shift / Right Alt; P2 WASD + Space / Q / E. Customize movement and actions in Key Bindings. Service: F10." TextWrapping="Wrap" FontSize="13" Foreground="#E9C38A" Margin="0,0,0,10" Visibility="Collapsed"/>
+                        <TextBlock Name="KeyboardHelp" Text="Keyboard mode: P1 arrows + Right Ctrl / Right Shift / Right Alt; P2 WASD + Space / Q / E. Customize movement and actions in Key Bindings. Service: F10." TextWrapping="Wrap" FontSize="13" Foreground="#FFB14F" Margin="0,0,0,10" Visibility="Collapsed"/>
                         <Label Name="Gun1Label" Content="Player 1 Device" Foreground="#F0EFEB" FontSize="15" Padding="0" Target="{Binding ElementName=Gun1}"/>
                         <ComboBox Height="36" Margin="0,4,0,6" Name="Gun1"/>
                         <Label Name="Gun2Label" Content="Player 2 Device" Foreground="#F0EFEB" FontSize="15" Padding="0" Target="{Binding ElementName=Gun2}"/>
@@ -319,7 +319,7 @@ function Show-Hotd4SPStartMenu {
                 </StackPanel>
                 <Border Name="ControlSummary" Visibility="Visible" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="660" Margin="74,0,0,64" Background="#C810141B" BorderBrush="#655B5146" BorderThickness="1" Padding="18,14">
                     <StackPanel>
-                        <TextBlock Text="IN-GAME CONTROLS" FontSize="14" FontWeight="SemiBold" Foreground="#E9C38A" Margin="0,0,0,12"/>
+                        <TextBlock Text="IN-GAME CONTROLS" FontSize="14" FontWeight="SemiBold" Foreground="#FFB14F" Margin="0,0,0,12"/>
                         <UniformGrid Name="ControlSummaryList" Rows="8" Columns="2"/>
                         <TextBlock Text="Change controls in Settings &gt; Key Bindings. Shake the mouse to escape grabs." FontSize="12" Foreground="#ADB4C2" Margin="0,9,0,0"/>
                     </StackPanel>
@@ -332,7 +332,7 @@ function Show-Hotd4SPStartMenu {
                             <TextBlock Text="Select an action, then press your preferred key. Save applies your changes." Foreground="#ADB4C2" FontSize="14" Margin="0,8,0,0"/>
                         </StackPanel>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Name="BindingsList"/></ScrollViewer>
-                        <TextBlock Grid.Row="2" Name="BindingsStatus" TextWrapping="Wrap" Foreground="#E9C38A" FontSize="13" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2" Name="BindingsStatus" TextWrapping="Wrap" Foreground="#FFB14F" FontSize="13" VerticalAlignment="Center"/>
                         <Grid Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
                                 <Button Name="ResetBindings" Content="Reset Defaults" FontSize="16" Width="180" Height="38" Margin="0,0,12,0"/>
@@ -351,16 +351,16 @@ function Show-Hotd4SPStartMenu {
                         ToolTip="Support this project on Ko-fi" AutomationProperties.Name="Buy me a coffee on Ko-fi" Visibility="{Binding ElementName=MainPage, Path=Visibility}">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
-                            <Border x:Name="CoffeeFrame" CornerRadius="7" BorderThickness="1" BorderBrush="#80E8B66D" Background="#E2191820">
+                            <Border x:Name="CoffeeFrame" CornerRadius="7" BorderThickness="1" BorderBrush="#80FFB14F" Background="#E2191820">
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Stroke="#E8B66D" StrokeThickness="1.5" StrokeLineJoin="Round" Margin="0,0,9,0"
+                                    <Path Stroke="#FFB14F" StrokeThickness="1.5" StrokeLineJoin="Round" Margin="0,0,9,0"
                                           Data="M1,4 H13 V9 Q13,14 7,14 Q1,14 1,9 Z M13,5 H15 A2.5,2.5 0 0 1 15,10 H13 M0,16 H15 M5,0 V2 M9,0 V2"/>
                                     <TextBlock Text="Buy me a coffee" Foreground="#F6EDE7" FontWeight="SemiBold"/>
                                 </StackPanel>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="CoffeeFrame" Property="BorderBrush" Value="#E8B66D"/>
+                                    <Setter TargetName="CoffeeFrame" Property="BorderBrush" Value="#FFB14F"/>
                                     <Setter TargetName="CoffeeFrame" Property="Background" Value="#FF39303B"/>
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True"><Setter TargetName="CoffeeFrame" Property="Opacity" Value="0.75"/></Trigger>
@@ -592,7 +592,7 @@ function Show-Hotd4SPStartMenu {
         foreach($order in 0..($half-1)){foreach($offset in 0,$half){$i=$summary[$order+$offset];$row=$catalog[$i]
             $grid=[Windows.Controls.Grid]::new();$grid.Margin=[Windows.Thickness]::new(0,3,16,3)
             $label=[Windows.Controls.TextBlock]::new();$label.Text=$row[1];$label.FontSize=14;$label.Foreground=[Windows.Media.Brushes]::LightGray
-            $key=[Windows.Controls.TextBlock]::new();$key.Text=Get-Hotd4ControlSummary $bindingState.Data $i;$key.FontSize=14;$key.Foreground=[Windows.Media.BrushConverter]::new().ConvertFromString('#E9C38A');$key.HorizontalAlignment='Right'
+            $key=[Windows.Controls.TextBlock]::new();$key.Text=Get-Hotd4ControlSummary $bindingState.Data $i;$key.FontSize=14;$key.Foreground=[Windows.Media.BrushConverter]::new().ConvertFromString('#FFB14F');$key.HorizontalAlignment='Right'
             [void]$grid.Children.Add($label);[void]$grid.Children.Add($key);[void]$controls.ControlSummaryList.Children.Add($grid)
         }}
         foreach($i in 0..($catalog.Count-1)){if($bindingState.Working){$bindingState.Buttons[$i].Content=if($bindingState.Capture -eq $i){'Press a key...'}else{Get-Hotd4BindingName $bindingState.Working[$catalog[$i][0]]}}}
@@ -868,6 +868,165 @@ function Show-Hotd4SPStartMenu {
     [void](Add-Hotd4GameSwitcher $window $controls.MainPage $RecompDir Special $controls.Arcade $controls.Options)
     . (Join-Path $RecompDir 'hotd-update.ps1')
     Add-HotdUpdater $window $controls.MainPage $RecompDir Special
+function Set-ArcadeHome($Window,$Artwork) {
+    $panel=$Window.FindName('MainPage')
+    $page=[Windows.Markup.XamlReader]::Parse(@'
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#101114" TextElement.Foreground="#FAFAFC" TextElement.FontFamily="Segoe UI">
+    <Grid.Resources>
+        <Style x:Key="Action" TargetType="Button">
+            <Setter Property="Background" Value="#2B2D34"/>
+            <Setter Property="Foreground" Value="#F6F6F8"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="#555761"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="8"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FFDA93"/>
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.84"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FFF2E8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.65"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource Action}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#D7D8E0"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+        <Style x:Key="Key" TargetType="Border">
+            <Setter Property="Background" Value="#25272E"/>
+            <Setter Property="BorderBrush" Value="#434650"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="TextElement.FontWeight" Value="SemiBold"/>
+        </Style>
+    </Grid.Resources>
+    <Grid>
+        <Viewbox x:Name="HomeContent" Stretch="Uniform">
+            <Canvas Width="1080" Height="694" Background="#101114">
+                <Border Width="1080" Height="73" Background="#15161B" BorderBrush="#34363D" BorderThickness="0,0,0,1"/>
+                <StackPanel Canvas.Left="31" Canvas.Top="18" Orientation="Horizontal">
+                    <Path Fill="#EB6228" Margin="0,4,-7,0" Data="M0,0 H10 L21,15 10,30 H0 L11,15 Z"/>
+                    <Path Fill="#FFB14F" Margin="0,4,-7,0" Data="M0,0 H10 L21,15 10,30 H0 L11,15 Z"/>
+                    <Path Fill="#FFDA93" Margin="0,4,13,0" Data="M0,0 H10 L21,15 10,30 H0 L11,15 Z"/>
+                    <StackPanel>
+                        <TextBlock Text="HOTD4 SP" FontSize="20" FontFamily="Segoe UI Black"/>
+                        <TextBlock Text="A R C A D E" FontSize="11" Foreground="#FFB14F"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel x:Name="Navigation" Orientation="Horizontal" Canvas.Left="210" Canvas.Top="13" Height="47">
+                    <TextBlock Text="&#9655;   Play" Width="96" TextAlignment="Center" FontSize="16" VerticalAlignment="Center" Foreground="#FFB14F"/>
+                </StackPanel>
+                <Rectangle Canvas.Left="216" Canvas.Top="70" Height="3" Width="84" Fill="#FFB14F"/>
+                <StackPanel x:Name="Exit" Canvas.Right="28" Canvas.Top="13"/>
+                <Grid Canvas.Left="32" Canvas.Top="95" Width="1016" Height="390">
+                    <Grid.Clip><RectangleGeometry Rect="0,0,1016,390" RadiusX="17" RadiusY="17"/></Grid.Clip>
+                    <Rectangle Fill="#252731"/>
+                    <Image x:Name="BackgroundShot" Stretch="UniformToFill"/>
+                    <Rectangle>
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FF24212A" Offset="0"/>
+                                <GradientStop Color="#F81C1D22" Offset="0.30"/>
+                                <GradientStop Color="#001C1D22" Offset="0.57"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <Border BorderBrush="#60535B" BorderThickness="1" CornerRadius="17"/>
+                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="29,29,0,0" Width="306">
+                        <TextBlock x:Name="HomeType" Text="ARCADE  /  LOCAL PLAY" FontWeight="SemiBold" Foreground="#FFDA93" FontSize="12"/>
+                        <TextBlock Text="The House of&#10;the Dead 4 Special" FontSize="27" FontFamily="Segoe UI Black" TextWrapping="Wrap" Height="96" Margin="0,6,0,12"/>
+                        <StackPanel x:Name="Start"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="ARCADE TOOLS" Canvas.Left="34" Canvas.Top="509" Foreground="#FFB14F" FontSize="13" FontWeight="SemiBold"/>
+                <StackPanel x:Name="Tools" Orientation="Horizontal" Canvas.Left="32" Canvas.Top="541"/>
+                <Rectangle Width="1016" Height="1" Canvas.Left="32" Canvas.Top="619" Fill="#373A42"/>
+                <TextBlock Canvas.Left="34" Canvas.Top="645" Text="Arrow keys    Navigate         Enter    Select         Esc    Back" FontSize="15" Foreground="#BBBDCA"/>
+                <StackPanel x:Name="Support" Canvas.Right="32" Canvas.Top="637"/>
+            </Canvas>
+        </Viewbox>
+    </Grid>
+</Grid>
+'@)
+    if($Artwork -and [IO.File]::Exists($Artwork)){
+        try {
+            $image=[Windows.Media.Imaging.BitmapImage]::new()
+            $image.BeginInit()
+            $image.CacheOption='OnLoad'
+            $image.UriSource=[Uri]::new($Artwork)
+            $image.EndInit()
+            $page.FindName('BackgroundShot').Source=$image
+        } catch {Write-Verbose $_.Exception.Message}
+    }
+    # Keep the original controls, keyboard handlers and dynamic updater labels.
+    $buttons=@($panel.Children | Where-Object {$_ -is [Windows.Controls.Button]})
+    foreach($btn in $buttons){
+        if($btn.Name -and !$Window.FindName($btn.Name)){
+            $Window.RegisterName($btn.Name,$btn)
+        }
+        $panel.Children.Remove($btn)
+        $slot='Tools'
+        $btn.Style=$page.FindResource('Action')
+        $btn.Padding='14,0'
+        $btn.Margin='0,0,10,0'
+        $btn.Height=54
+        $btn.MinWidth=152
+        $btn.HorizontalAlignment='Stretch'
+        if($btn.Name -in 'Play','Arcade','GameLibrary'){
+            $slot='Start'
+            $btn.Height=62
+            $btn.Margin='0,0,0,12'
+            if($btn.Name -ne 'GameLibrary'){
+                $btn.Background='#FFB14F'
+                $btn.Foreground='#101114'
+                $btn.FontSize=19
+                $btn.BorderBrush='#FFB14F'
+            }
+        } elseif($btn.Name -in 'Options','Quit','Updates'){
+            $slot=if($btn.Name -eq 'Quit'){'Exit'}else{'Navigation'}
+            $btn.Style=$page.FindResource('Nav')
+            $btn.Height=46
+            $btn.MinWidth=88
+        }
+        [void]$page.FindName($slot).Children.Add($btn)
+    }
+    $coffee=$Window.FindName('CoffeeLink')
+    if($coffee){
+        $coffee.Parent.Children.Remove($coffee)
+        $coffee.Margin='0'
+        [void]$page.FindName('Support').Children.Add($coffee)
+    }
+    $binding=[Windows.Data.Binding]::new('Visibility')
+    $binding.Source=$panel
+    [void]$page.SetBinding([Windows.UIElement]::VisibilityProperty,$binding)
+    $frame=$Window.FindName('SindenFrame')
+    [void]$Window.Content.Children.Add($page)
+    if($frame){[Windows.Controls.Panel]::SetZIndex($frame,100)}
+}
+    Set-ArcadeHome $window $background
     [void] $window.ShowDialog()
     if ($null -ne $state.Mode) { return $state }
 }
