@@ -1,7 +1,6 @@
-# HOTD4 Special v1.1.19
+# HOTD4 Special v1.1.20
 
-- The launcher now includes an original illustration of an amber-lit parking garage for both standard and portable installations.
-- Setup no longer launches a hidden game session to capture the background.
-- The new artwork takes priority on upgrades. Your previous local background stays on disk as a fallback.
-
-Use the built-in updater for an existing installation or extract the Local Builder ZIP and run **Setup.cmd**. Game files are not included.
+- Added RecompLauncher Easy Setup for Windows x64. Select hotd4sp containing elf/hod4M.elf and fs, or its parent. First setup downloads build tools if needed.
+- Play now launches directly from RecompLauncher. Updates can reuse the local copy of your game.
+- RecompLauncher can back up cabinet data and adjust volume, mute and off-screen reload.
+- No arcade files are included. Standalone and portable setup remain available.

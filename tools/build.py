@@ -82,6 +82,8 @@ def main():
         return
     out = Path(a.output).resolve()
     for protected in (dump, ROOT / 'source', ROOT / 'ui', ROOT / 'tools'):
+        if a.stage_update and protected == dump == out / 'hotd4sp':
+            continue
         if out == protected or out in protected.parents or protected in out.parents:
             raise ValueError('Choose an installation directory outside your dump and package sources.')
     tool = Path(a.toolchain).resolve()
@@ -158,7 +160,7 @@ def main():
     (out / 'Play HOTD4 Special.cmd').write_text('@echo off\r\nstart "" "%~dp0HOTD4SP_Recomp\\Play HOTD4 Special.exe"\r\n', newline='')
     if a.portable and not a.stage_update:
         (out/'portable.flag').write_text('1',encoding='ascii')
-    if not a.stage_update:
+    if not a.stage_update and os.environ.get('RECOMPLAUNCHER') != '1':
         try:
             run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', app / 'hotd-game-library.ps1',
                  '-RegisterOnly', '-LibraryRecompDir', app, '-LibraryGame', 'Special'])

@@ -1,5 +1,13 @@
 # HOTD4 Special Local Builder
 
+## RecompLauncher Easy Setup
+
+Choose your extracted HOTD4 Special arcade dump in **Easy Setup**. Select hotd4sp containing elf/hod4M.elf and fs, or its parent. First setup downloads build tools if needed.
+The desktop build and a private copy of the game stay in RecompLauncher's data folder.
+**Play** starts the game directly. Updates can rebuild from the retained copy.
+RecompLauncher can back up cabinet data and adjust volume, mute and off-screen reload.
+Keep the data folder if you move or reinstall the launcher. Standalone Setup still works separately.
+
 **Windows OpenXR setup.** Select **Yes** when Setup asks to build the optional VR version. If the MINGW64 SDK is missing, Setup downloads the archived MSYS2 OpenXR SDK 1.1.62-1, verifies its size and SHA-256, and installs it in the builder's isolated toolchain. A complete existing SDK is reused. For desktop only, select **No**. Playing in VR requires a compatible headset and an active OpenXR runtime.
 
 ## Support the project
