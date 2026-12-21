@@ -7,11 +7,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "438290a33a032fdf80aa42c614b7e7a9b68149e2ad99e290b3dce51e1be84ce7"
+      "sha256": "6ee9e806855d88a3cbf0c40eff61bbf2c5668c25d25b3dab4cc32f3f5fd75d8f"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "c0df7e5acea5ddbd8b5c37456efc15f2fb2ccd3dda99baed8c9c18fc63939ab2"
+      "sha256": "9671aa77aac9169494efbb74cd601c10bc4dbd4dddb0013674879e8add60a1e5"
     },
     {
       "path": "Setup.cmd",
@@ -19,7 +19,7 @@
     },
     {
       "path": "setup.ps1",
-      "sha256": "4255c849ed02f5cb2f901f2b2a256f020147327d5d8682565c31b398c03e54c3"
+      "sha256": "f0e05f9c39476edd38d3d78da6aa06e4203a2d5f15587a1b23beee7a88438ada"
     },
     {
       "path": "source/CMakeLists.txt",
@@ -615,7 +615,7 @@
     },
     {
       "path": "ui/README.md",
-      "sha256": "a856b57259a67d14f6e30388a13c1b58a9d2eca3566981cfade0f14f87a42228"
+      "sha256": "d79c4bf88a1307cca759dbd39f3eb021c04ce1e25041a3911f42d4ee819103d5"
     },
     {
       "path": "ui/Settings.bat",
@@ -1471,7 +1471,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "293519be293caa0887518ef11fdc219b6dd10f52be8f492a4ea8575dbfc12027"
+      "sha256": "0bafa7aa9a723d9dd9ad6810136a8aa295cc9008ec29ddd2999ee4c8558dfeb5"
     },
     {
       "path": "ui/hotd-update.ps1",
@@ -1507,11 +1507,15 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "7fad24b6c5f6d76b66d5b7536934a66cc0618755a9280393ba21b5c67eed279f"
+      "sha256": "967e6ef5b04c7065c4219e4400a28366dde0d8dd0f21b1dfa8a90f1dc1c81762"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",
       "sha256": "8b4e6dfe433a42e73a5387bc9c1d23d987050a11ca9882faf845f02ad8a795e8"
+    },
+    {
+      "path": "ui/operator-assets/arcade-home.png",
+      "sha256": "89a9fe5b8ee0971baf4f22cf9e764631aeb63219196dc8e2698d4880d26b2068"
     },
     {
       "path": "ui/raw-input-devices.ps1",

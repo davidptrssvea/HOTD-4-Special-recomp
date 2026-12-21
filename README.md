@@ -73,7 +73,9 @@ Special's launcher currently does not expose Trophies, Photo Mode or Model Viewe
 
 Windows 10/11 x64, Windows PowerShell 5.1 and .NET Framework 4.x are required. Allow approximately **10 GB free space beyond your original dump** for tools, generated code, build intermediates and an installed copy. Initial setup needs internet for signed MSYS2 dependencies and a hash-verified Python ELF reader. No separate Python, compiler or xz utility is needed. The first Special build can take substantially longer than normal HOTD4 because its stripped executable needs function discovery before lifting; progress is printed during that phase. The default tool cache is `%LOCALAPPDATA%/HOTD4-Builder/msys64`, shared with normal HOTD4.
 
-Gameplay requires an OpenGL compatibility driver; the optional menu image also uses it. OpenXR additionally requires a compatible headset/runtime and an OpenGL 4.3 compatibility context. No minimum playable CPU/GPU has been benchmarked for Special.
+Gameplay requires an OpenGL compatibility driver. OpenXR additionally requires a compatible headset/runtime and an OpenGL 4.3 compatibility context. No minimum playable CPU/GPU has been benchmarked for Special.
+
+The launcher now includes an original illustration of an amber-lit parking garage. Setup no longer launches a hidden game session to capture the background. If the illustration is missing, the launcher can still use the old local JPEG.
 
 Run `Setup.cmd -InstallDir "D:\Games\HOTD4SP-PC"` to choose an installation path. Use `-OpenXR` to build desktop and VR without the interactive VR prompt. Advanced options: `-DumpPath`, `-ToolchainPath`, `-Jobs`, `-NoDownload` (cached tools only), and `-ValidateOnly` (verify package/dump without installing).
 

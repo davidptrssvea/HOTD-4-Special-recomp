@@ -15,7 +15,7 @@ The launcher expects `hotd4sp-desktop.exe` and its runtime DLLs in the same fold
 
 Preferences stay beside the installed executable. Practice uses a temporary NVRAM copy so it does not replace arcade progress. CSV logs are written to `Frame Logs`; startup diagnostics are in `hotd4sp-last-run.log`.
 
-A locally generated `hotd4sp-menu.jpg` can supply the backdrop. Keep any image derived from the arcade dump in the user's installation, outside distributable source/packages.
+The launcher uses `operator-assets/arcade-home.png` and falls back to the local JPEG if needed. Keep any image derived from the arcade dump in the user's installation, outside distributable source/packages.
 
 Trophies, Photo Mode and Model Viewer are not exposed by this Special launcher.
 

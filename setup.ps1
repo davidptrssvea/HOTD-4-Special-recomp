@@ -157,13 +157,7 @@ try {
     if($StageUpdate){$buildArgs += '--stage-update'}
     Invoke-Checked $python $buildArgs
     if($StageUpdate){return}
-    Set-BuilderPhase '6/6 Local menu image and completion'
-    $installedRoot=[IO.Path]::GetFullPath($InstallDir)
-    try {
-        Invoke-Checked $python @((Join-Path $PSScriptRoot 'tools\menu_background.py'),'--app',(Join-Path $installedRoot 'HOTD4SP_Recomp'),'--dump',(Join-Path $installedRoot 'hotd4sp'))
-    } catch {
-        Write-Warning 'The game was installed, but the optional menu background could not be rendered. See HOTD4SP_Recomp\menu-background.log. Run Setup again to retry; the plain menu remains available.'
-    }
+    Set-BuilderPhase '6/6 Installation complete'
     if($OpenXR){Write-Host "VR launcher: $(Join-Path $InstallDir 'HOTD4SP_Recomp\Play HOTD4 Special (VR OpenXR).cmd')"}
     if(!$StageUpdate){
         . (Join-Path $PSScriptRoot 'tools/setup_paths.ps1')
