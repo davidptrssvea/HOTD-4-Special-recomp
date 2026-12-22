@@ -11,11 +11,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "b622399de3fdb9257473a7932a7108a1acc33133203277381fe58cc0dabac105"
+      "sha256": "ba923907f52252def7667d892a2934a0f04a1acf2fbd95a7b44f355e80e32e81"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "1c096fcf295540883e45d66590fb218b91f12e2fe26ddfb1c77488bbeff4bf36"
+      "sha256": "9b808a396c8b954fd703d2c1dd18509312ec31ca37c2c86932c0c55617316e51"
     },
     {
       "path": "Setup.cmd",
@@ -27,7 +27,7 @@
     },
     {
       "path": "setup.ps1",
-      "sha256": "2e6532b69e7f8a8a16392894681f3af96d991def6df9b4c821e8c0acfcb0d1b2"
+      "sha256": "e3deae2e5d64c0c858097b922401d14ecc7aafcec6869eff80eca0ab1cb22a03"
     },
     {
       "path": "source/CMakeLists.txt",
@@ -599,11 +599,11 @@
     },
     {
       "path": "tools/setup_paths.ps1",
-      "sha256": "ad422185717077331d8c8bb7a101a12321d86069b05d9c5eb6f0e603bdf5bc07"
+      "sha256": "3349cf386ca02706214a9447c1859aef8b08752a375a5d8e70d6033c79c8af25"
     },
     {
       "path": "tools/setup_support.ps1",
-      "sha256": "77e35afd4d3d0facdabaeddcaf7626c849462f3b65668678c9dfe6da7992c36c"
+      "sha256": "2336d02df5061517e3740c7ce6b242f641eedd577a4808b92152f8e01fa9fc84"
     },
     {
       "path": "ui/Launcher.cs",
@@ -1483,7 +1483,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "ec71a038ebf6d18a7681f6c4a61f5f3fbce059ee3b2b79da29d270bdf1706545"
+      "sha256": "76945ee32e51e27b655b3c69e20ebd77c038bae4a4693d891a390dc8d4745391"
     },
     {
       "path": "ui/hotd-update.ps1",

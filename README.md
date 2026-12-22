@@ -1,5 +1,17 @@
 # HOTD4 Special Local Builder
 
+## Windows portable build tools
+
+- **Standard** keeps the build tools and Setup logs in %LOCALAPPDATA%\HOTD4-Builder.
+- **Portable installation** keeps them in HOTD4SP-PC\HOTD4-Builder by default.
+- **Shared Portable** uses HOTD4-Builder beside the game folder. HOTD4, Special and EX can reuse one toolchain when their installation folders have the same parent. Run one Setup or update at a time.
+
+Setup remembers the choice in the portable game folder. Updates resolve it relative to the current location. Move the shared folder with your games to reuse it on another drive. Only share tools between installations you trust.
+
+Existing portable installations without a saved choice use the cache inside the installation on the next build. To choose shared storage, run Setup with the original dump and select the existing installation folder. Changing location does not move or delete an old cache. Missing tools are downloaded on the next build. The cache is optional for playing.
+
+For unattended Setup use -Portable or -BuilderMode Shared. An explicit -ToolchainPath overrides the toolchain for that run only.
+
 ## RecompLauncher Easy Setup
 
 Choose your extracted HOTD4 Special arcade dump in **Easy Setup**. Select hotd4sp containing elf/hod4M.elf and fs, or its parent. First setup downloads build tools if needed.
@@ -101,7 +113,7 @@ Setup verifies download size and SHA-256, retries interrupted or mismatched down
 
 The default compiler worker count adapts to available RAM and CPU cores; use `-Jobs 1` to reduce memory pressure further. Long-running commands print a periodic working message. Setup checks writable/protected paths and reports available disk space before downloading; keep the free-space allowance listed in the system requirements. Concurrent installers using the same builder, destination or tool cache are blocked.
 
-Each run writes a diagnostic log under `%LOCALAPPDATA%\HOTD4-Builder\Logs`. If Setup fails, send the latest log with the error report (review local paths/usernames before sharing). Rerun Setup to reuse verified downloads and repair missing tool packages. If the tool cache remains broken, run `Setup.cmd -RepairTools`: it preserves the previous recognizable MSYS2 folder under a `.backup-...` name and installs a fresh isolated cache. This needs internet access. Your original dump, installed settings and saves are retained.
+After validation, standard Setup writes a diagnostic log under `%LOCALAPPDATA%\HOTD4-Builder\Logs`. If Setup fails, send the latest log with the error report (review local paths/usernames before sharing). Rerun Setup to reuse verified downloads and repair missing tool packages. If the tool cache remains broken, run `Setup.cmd -RepairTools`: it preserves the previous recognizable MSYS2 folder under a `.backup-...` name and installs a fresh isolated cache. This needs internet access. Your original dump, installed settings and saves are retained.
 
 ## Game Library
 
@@ -141,4 +153,4 @@ Press **Start** (default **1 / Enter**) to skip **Gameplay Advice**. A single pr
 
 Run **Setup.cmd**, select the extracted game dump and a writable destination, then check **Portable installation**. For unattended setup, pass `-Portable` with `-DumpPath` and `-InstallDir`. Keep the entire installation folder together, including `portable.flag` and `Local`. Start the installed launcher after moving the folder. The portable game library is separate from the Windows library. Use Locate again for games on other drives if their drive letters change.
 
-Setup may use temporary files, logs and build tools on the host computer.
+Windows may still use temporary files on the host. See [Windows portable build tools](#windows-portable-build-tools) for cache and log locations.
