@@ -1123,7 +1123,7 @@ public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref i
     }
     $artButton.ContextMenu=$artMenu
     $artButton.Add_Click({
-        $artMenu.Items[0].RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.MenuItem]::ClickEvent))
+        $artMenu.IsOpen=$true
     }.GetNewClosure())
     $resetArt=[Windows.Controls.Button]::new()
     $resetArt.Content='Reset art'

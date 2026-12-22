@@ -15,7 +15,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "c9c2740a8356d14554a37c4951ab08127984e0879bbd5591b7cec029dfc540ea"
+      "sha256": "cfd048a13f4f0126b66ba1054079285af935c52ba94a998679c9035ab642ca58"
     },
     {
       "path": "Setup.cmd",
@@ -1483,7 +1483,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "261984cea5fee40834837484e310e4529728bfc0702097becfdf0dd239217901"
+      "sha256": "05d8395553eecc0fff10f68b35f35eb0dd055307d257fb582436e242bb3035ee"
     },
     {
       "path": "ui/hotd-update.ps1",
@@ -1515,7 +1515,7 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "616082ecf5b75a22305b84078628804904cdca9709cecfd73fc666707580344e"
+      "sha256": "95c1836a778ae23f11d7f931e234f2d7af5b29afac87458572bb3dfaf3d961a7"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",
