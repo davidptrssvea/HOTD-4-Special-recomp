@@ -73,6 +73,8 @@ Normal HOTD4 ELF files are not interchangeable with Special. The source dump is 
 ## Included
 
 - Solo gun-seat selection: **G (P1)** or **Kate (P2)** under **Settings > Gameplay > Solo Player**. Your primary mouse/lightgun, crosshair, shooting, reload/shake and grenade controls follow the chosen seat.
+- The Windows launcher and settings use a regular window that other apps can cover. The game keeps its own display mode.
+- Choose **Artwork** to change or reset the launcher and settings images separately. You can select PNG, JPEG or BMP files. Custom images use the folder specified by `SVEA_ARTWORK` or `%LOCALAPPDATA%\Sveakungen Arcade\Artwork\hotd4sp` by default.
 - English launcher and settings, arcade/practice chapters and frame-time CSV logging.
 - Optional **Home** rules with individual lives, manual reload and blended camera turns.
 - **4:3 Expanded** and **5:3 Expanded** framing for live 3D at 16:9, HUD/ammo anchoring, restored path previews and fixes for unwanted wipe rectangles. Special's own cutscene/ending and Start-skip logic is retained.
@@ -129,6 +131,8 @@ Special uses **G** and **Kate**. The solo selector chooses which seat receives t
 ## Desktop rules and gameplay framing
 
 - Under **Settings → Gameplay → Rules**, choose **Home** for three lives per participating player, manual reload and a short blend when the arcade ride switches camera views. The original arcade sends damage to the cabinet, so Home assigns each hit to one eligible player and alternates in co-op. A player who runs out of lives stops shooting while their partner can finish the run. Off-screen lightgun reload follows its own setting. **Arcade** is the default.
+- In the Windows desktop game, select **Home** and turn on **Free Play** for unlimited continues. When all players run out of lives, the game pauses. Choose **Continue** to resume at the same spot with three lives per participating player. Use Start, Enter, gamepad A or a click to select. **Quit game** or Esc ends the run.
+- In **Settings → Graphics / Input**, clear **Lock mouse to the game window** to let the pointer leave the game. With Raw Relative selected, unlocked aim uses pointer movement within the window, so Windows pointer speed can affect it. Use **Mouse Lock** (F1 by default) for captured raw movement or to release the pointer again. The shortcut changes only the current session.
 - Under **Settings → Graphics / Input → 16:9 Gameplay Framing**, **4:3 Expanded** (default) retains the full 4:3 vertical field of view. **5:3 Expanded** retains the tighter height of the arcade's 1280×768 mode. Both extend the live 3D view horizontally to 16:9. Full-screen movies and the HUD retain their original framing.
 
 Save the selection in the launcher and start Arcade or Chapter Practice. These settings apply to the Windows desktop build.

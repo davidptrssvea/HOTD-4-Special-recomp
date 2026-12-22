@@ -1,13 +1,15 @@
-# HOTD4SP v1.1.21
+# HOTD4 Special v1.1.22
 
-## Windows portable build tools
+## Unlimited continues on Windows desktop
 
-- **Standard** keeps the build tools and Setup logs in %LOCALAPPDATA%\HOTD4-Builder.
-- **Portable installation** keeps them in HOTD4SP-PC\HOTD4-Builder by default.
-- **Shared Portable** uses HOTD4-Builder beside the game folder. HOTD4, Special and EX can reuse one toolchain when their installation folders have the same parent. Run one Setup or update at a time.
+Select **Settings > Gameplay > Rules > Home** and enable **Free Play**. Each player starts with three lives. When everyone runs out, choose **Continue** to resume where you were with three fresh lives per player. You can repeat this as often as you like. In co-op the surviving player can keep playing until both players are out.
 
-Setup remembers the choice in the portable game folder. Updates resolve it relative to the current location. Move the shared folder with your games to reuse it on another drive. Only share tools between installations you trust.
+Use Start, Enter, gamepad A or a click to select. **Quit game** or Esc ends the run. Arcade rules and Home with Free Play off are unchanged.
 
-Existing portable installations without a saved choice use the cache inside the installation on the next build. To choose shared storage, run Setup with the original dump and select the existing installation folder. Changing location does not move or delete an old cache. Missing tools are downloaded on the next build. The cache is optional for playing.
+## Mouse and launcher
 
-For unattended Setup use -Portable or -BuilderMode Shared. An explicit -ToolchainPath overrides the toolchain for that run only.
+- Under **Settings > Graphics / Input**, clear **Lock mouse to the game window** to let the pointer leave the window, including in Raw Relative mode. Clicking or switching back to the game no longer re-locks it. F1 toggles capture for the current session by default. Windows pointer speed can affect unlocked relative aiming.
+- The launcher and settings open in a regular window. You can bring other apps in front of it. Your in-game display mode stays separate.
+- Use **Artwork** to choose or reset the launcher and settings images independently.
+
+Update through the launcher or download **HOTD4SP-Local-Builder-v1.1.22.zip** and run Setup with your own dump. Existing portable and Shared Portable setups keep their saved builder location.

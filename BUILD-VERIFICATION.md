@@ -1,5 +1,13 @@
 # HOTD4 Special Windows builder verification
 
+## v1.1.22 (Windows desktop)
+
+- In a hidden, muted game run with an isolated profile, the installed desktop build resumed on frames 2029 and 2859, then exited normally from the third prompt on frame 3701. A capture at frame 2200 showed three lives. Home with Free Play off and Arcade ran for 2,800 frames each without the new prompt.
+- Separate instrumented runs used SDL events and normal in-game damage. P1, P2 solo and two-player sessions each resumed twice. Co-op waited for both seats to run out. The mouse, keyboard and controller selection paths were exercised with simulated input.
+- With capture disabled, relative aim moved and stayed unlocked after clicks and simulated focus changes. F1 toggled the requested lock state in both mouse modes. These checks do not measure physical pointer travel on a multi-monitor desktop.
+- The launcher opened in a normal window without the always-on-top flag. The Windows tests use isolated settings. No full playthrough or fresh toolchain download was performed.
+
+
 ## v1.1.5: keyboard aiming (2026-11-23)
 
 - Native Windows desktop and optional OpenXR targets build. Keyboard aiming is a desktop input mode; headset controls are unchanged.

@@ -79,6 +79,8 @@ static int hotd4_special_menu(void){const char *v=getenv("HOTD4SP_MENU");return 
 #define HOTD4_DESKTOP_PAUSE 1
 #include "hotd4_controls.h"
 static int g_pause_requested;
+static SDL_atomic_t special_continue_pending;
+void host_special_continue(void) { SDL_AtomicSet(&special_continue_pending, 1); }
 static void sinden_border_draw(int width, int height);
 static int extra_crosshair_draw(float x, float y, float scale);
 static int crosshair_size_get(void);
@@ -126,7 +128,9 @@ static float g_raw_x = -1, g_raw_y = -1;
 static float g_raw_filtered_x, g_raw_filtered_y;
 static Uint64 g_raw_update_tick;
 #endif
+/* Separate relative aiming from exclusive mouse capture. */
 static int g_relative_mode = 0;
+static int g_mouse_lock = 0;
 
 /* A pointer position in the window, in the game's pixels. */
 /* The picture the window shows: the game's own frame, or the widescreen
@@ -1052,7 +1056,7 @@ static void set_title(const char *msg)
 #ifdef HOTD4_DESKTOP_PAUSE
 static void raw_mouse_publish(void)
 {
-    if (g_scripted || !settings()->raw_mouse || !g_relative_mode || !SDL_GetRelativeMouseMode()) {
+    if (g_scripted || !settings()->raw_mouse || (g_relative_mode && !SDL_GetRelativeMouseMode())) {
         g_raw_update_tick = 0;
         return;
     }
@@ -1106,7 +1110,7 @@ static void pump(void)
                 fprintf(stderr, "[window] focus gained\n");
                 if (settings()->raw_mouse && g_relative_mode) {
                     SDL_SetRelativeMouseMode(SDL_TRUE);
-                } else if (settings()->mouse_grab) {
+                } else if (!settings()->raw_mouse && g_mouse_lock) {
                     SDL_SetWindowGrab(g_win.win, SDL_TRUE);
                 }
             }
@@ -1135,7 +1139,7 @@ static void pump(void)
             if (g_mouse_shake_active)
                 mouse_shake_motion(&g_mouse_shake, e.motion.xrel, e.motion.yrel, SDL_GetTicks());
             pthread_mutex_unlock(&g_mouse_shake_mutex);
-            if (settings()->raw_mouse && g_relative_mode) {
+            if (settings()->raw_mouse) {
                 float sens = settings()->mouse_sens > 0.0f ? settings()->mouse_sens : 1.0f;
 #ifdef HOTD4_DESKTOP_PAUSE
                 sens = input_mouse_speed;
@@ -1167,13 +1171,7 @@ static void pump(void)
         case SDL_MOUSEBUTTONUP: {
             if (input_active_mode >= 2 || input_keyboard_active || input_gamepad_active) break;
             int b = button_of(e.button.button), down = e.type == SDL_MOUSEBUTTONDOWN;
-            if (settings()->raw_mouse && g_relative_mode) {
-                /* g_mouse_x and g_mouse_y are already maintained in game coords */
-            } else {
-                if (down && settings()->raw_mouse && !g_relative_mode) {
-                    g_relative_mode = 1;
-                    SDL_SetRelativeMouseMode(SDL_TRUE);
-                }
+            if (!settings()->raw_mouse) {
                 g_mouse_x = e.button.x;
                 g_mouse_y = e.button.y;
                 to_game(&g_mouse_x, &g_mouse_y);
@@ -1197,15 +1195,19 @@ static void pump(void)
             }
             if (hc_matches(HC_MOUSELOCK,e.key.keysym.sym)) {
                 if (input_active_mode >= 2 || input_keyboard_active || input_gamepad_active) break;
+                /* An unfocused window may temporarily report no grab. Toggle
+                 * the requested state, not the current OS focus state. */
+                g_mouse_lock = !g_mouse_lock;
+                SDL_SetHint("SDL_MOUSE_AUTO_CAPTURE", g_mouse_lock ? "1" : "0");
                 if (settings()->raw_mouse) {
-                    g_relative_mode = !g_relative_mode;
+                    g_relative_mode = g_mouse_lock;
                     SDL_SetRelativeMouseMode(g_relative_mode ? SDL_TRUE : SDL_FALSE);
-                    fprintf(stderr, "[input] Raw mouse %s (Mouse Lock shortcut)\n", g_relative_mode ? "locked" : "unlocked");
                 } else {
-                    SDL_bool gr = SDL_GetWindowGrab(g_win.win);
-                    SDL_SetWindowGrab(g_win.win, gr ? SDL_FALSE : SDL_TRUE);
-                    fprintf(stderr, "[input] Window grab %s (Mouse Lock shortcut)\n", !gr ? "locked" : "unlocked");
+                    SDL_SetWindowGrab(g_win.win, g_mouse_lock ? SDL_TRUE : SDL_FALSE);
                 }
+                fprintf(stderr, "[input] %s %s (Mouse Lock shortcut)\n",
+                        settings()->raw_mouse ? "Raw mouse" : "Window grab",
+                        g_mouse_lock ? "locked" : "unlocked");
                 break;
             }
             if (hc_matches(HC_CROSSHAIR,e.key.keysym.sym)) {
@@ -1437,15 +1439,18 @@ int host_window_open(const char *title)
     }
     SDL_SetHint("SDL_MOUSE_RELATIVE_RAW_INPUT", "1");
     SDL_SetHint("SDL_MOUSE_RELATIVE_MODE_WARP", "0");
+    g_mouse_lock = !!settings()->mouse_grab;
+    g_relative_mode = settings()->raw_mouse && g_mouse_lock;
+    SDL_SetHint("SDL_MOUSE_AUTO_CAPTURE", g_mouse_lock ? "1" : "0");
     if (settings()->raw_mouse) {
-        SDL_SetRelativeMouseMode(SDL_TRUE);
-        g_relative_mode = 1;
+        SDL_SetRelativeMouseMode(g_relative_mode ? SDL_TRUE : SDL_FALSE);
         g_raw_x = g_win.w / 2;
         g_raw_y = g_win.h / 2;
         g_mouse_x = g_raw_x;
         g_mouse_y = g_raw_y;
-        fprintf(stderr, "[input] Raw mouse mode active (sens: %.2f, F1 toggles lock)\n", (double)settings()->mouse_sens);
-    } else if (settings()->mouse_grab) {
+        fprintf(stderr, "[input] Relative aim, mouse %s (sens: %.2f, Mouse Lock toggles lock)\n",
+                g_relative_mode ? "locked" : "unlocked", (double)settings()->mouse_sens);
+    } else if (g_mouse_lock) {
         SDL_SetWindowGrab(g_win.win, SDL_TRUE);
         fprintf(stderr, "[input] Mouse grab active (Mouse Lock toggles grab)\n");
     }
@@ -2013,7 +2018,7 @@ enum { PAUSE_UNAVAILABLE = -1, RESUME, RESTART, SETTINGS, ACHIEVEMENTS, HIGH_SCO
 enum { PANEL_W = 600, PANEL_H = 554, ROW_TOP = 118, ROW_STEP = 54, ROW_HEIGHT = 45 };
 
 typedef struct {
-    int settings_page, selected;
+    int settings_page, selected, continuing;
     int binding_capture,binding_page;wchar_t binding_message[200];
     int trophy_filter,trophy_scroll,trophy_drag;float trophy_drag_offset;
     GLuint frame, panel;
@@ -2042,7 +2047,7 @@ static const wchar_t *achievement_descriptions[12];
 static GLuint achievement_star_texture(int metal);
 static int achievement_is_unlocked(int id);
 static int achievement_count(void);
-static int menu_row_count(const PauseMenu *menu) { return menu->settings_page==6?(game_profile()->solo_characters?4:3):menu->settings_page==1?(hotd4_special_menu()?9:10):menu->settings_page==2?10:hotd4_special_menu()?4:7; }
+static int menu_row_count(const PauseMenu *menu) { return menu->continuing ? 2 : menu->settings_page==6?(game_profile()->solo_characters?4:3):menu->settings_page==1?(hotd4_special_menu()?9:10):menu->settings_page==2?10:hotd4_special_menu()?4:7; }
 
 static int menu_step(const PauseMenu *menu){return menu->settings_page==2?38:menu->settings_page==1?38:menu->settings_page==6?42:ROW_STEP;}
 static int menu_height(const PauseMenu *menu){return menu->settings_page==2?32:menu->settings_page==1?32:menu->settings_page==6?36:ROW_HEIGHT;}
@@ -2147,7 +2152,7 @@ static int pause_panel(PauseMenu *menu)
         } else {
             pause_fill(dc, 0, 0, PANEL_W, PANEL_H, RGB(17, 17, 21));
             pause_fill(dc, 0, 0, PANEL_W, 3, RGB(183, 56, 53));
-            pause_text(dc, title, 31, 30, menu->settings_page==6?L"Gameplay":menu->settings_page == 3 ? L"Trophies" : menu->settings_page ? L"Settings" : L"Paused", white);
+            pause_text(dc, title, 31, 30, menu->continuing ? L"Continue?" : menu->settings_page==6?L"Gameplay":menu->settings_page == 3 ? L"Trophies" : menu->settings_page ? L"Settings" : L"Paused", white);
 
             wchar_t hud[64], reticle[64];
             int value = (int)lroundf(hud_custom_scale() * 100);
@@ -2156,6 +2161,12 @@ static int pause_panel(PauseMenu *menu)
             swprintf(reticle, 64, L"Crosshair     < %ls >", settings()->crosshair ? L"On" : L"Off");
             const wchar_t *main_items[] = {L"Resume", getenv("HOTD4_PRACTICE_CHAPTER") ?
                                           L"Restart Chapter" : L"Restart Arcade", L"Settings", L"Trophies", L"High Scores", L"Photo Mode", L"Main Menu"};
+            const wchar_t *continue_items[] = {L"Continue", L"Quit game"};
+            if (menu->continuing) {
+                pause_text(dc, hint, 32, 85, L"HOME   /   FREE PLAY", RGB(245, 151, 131));
+                pause_text(dc, item, 32, 264, L"Three new lives per player", white);
+                pause_text(dc, hint, 32, 303, L"Keep playing from here. No credits needed.", muted);
+            }
             const wchar_t *special_items[]={L"Resume",getenv("HOTD4SP_CHAPTER")?L"Restart Chapter":L"Restart Arcade",L"Settings",L"Main Menu"};
             wchar_t sinden[64];
             swprintf(sinden, 64, L"Sinden Border     < %ls >", sinden_border_enabled() ? L"On" : L"Off");
@@ -2185,7 +2196,7 @@ static int pause_panel(PauseMenu *menu)
             wchar_t solo[100];swprintf(solo,100,L"Solo Player  < %ls >",input_pref_mode>=3?L"Co-op assignments":input_pref_solo?L"Kate (P2)":L"G (P1)");
             const wchar_t *gameplay_items[]={offscreen,blood,game_profile()->solo_characters?solo:L"Back",L"Back"};
             const wchar_t *special_gameplay[]={offscreen,L"Back"};
-            const wchar_t **items=menu->settings_page==6?gameplay_items:menu->settings_page==2?input_items:menu->settings_page?(hotd4_special_menu()?special_settings:settings_items):(hotd4_special_menu()?special_items:main_items);
+            const wchar_t **items=menu->continuing ? continue_items : menu->settings_page==6?gameplay_items:menu->settings_page==2?input_items:menu->settings_page?(hotd4_special_menu()?special_settings:settings_items):(hotd4_special_menu()?special_items:main_items);
             for (int i = 0; i < menu_row_count(menu); ++i) {
                 int y = ROW_TOP + i * menu_step(menu);
                 int selected = i == menu->selected;
@@ -2201,7 +2212,8 @@ static int pause_panel(PauseMenu *menu)
                 RECT text_box={49,y,PANEL_W-45,y+menu_height(menu)};
                 DrawTextW(dc,items[i],-1,&text_box,DT_SINGLELINE|DT_VCENTER|DT_NOPREFIX|DT_END_ELLIPSIS);
             }
-            pause_text(dc, hint, 32, 515, menu->settings_page == 2 ?
+            pause_text(dc, hint, 32, 515, menu->continuing ?
+                       L"Start or Enter   Select        Esc   Quit game" : menu->settings_page == 2 ?
                        input_pref_mode==INPUT_GAMEPAD ? L"Gamepad: stick aims. RT/A shoots. X/LB reloads. Restart to apply." : input_pref_mode==5 ? L"P1/P2 keyboard controls: Settings > Key Bindings. Restart to apply." : input_pref_mode>=3 ? L"P1: gun buttons. P2: mouse / shooting keys. Restart to apply." :
                        L"Mouse tuning is live. Restart to apply input mode, MSAA or V-sync." : menu->settings_page==6 && game_profile()->solo_characters?
                        L"Restart Arcade / Chapter to apply Solo Player. Co-op keeps its normal seats." : menu->settings_page ?
@@ -2534,13 +2546,14 @@ static void pause_set_hud(int delta)
 
 /* Hold the game thread at the frame boundary. Only SDL events and the frozen
  * picture are processed until a menu action returns. */
-static int hotd4_pause_loop(int w, int h)
+static int hotd4_pause_loop(int w, int h, int continuing)
 {
     if (w <= 0 || h <= 0) return PAUSE_UNAVAILABLE;
     segaapi_pause_output(1);
     host_guest_clock_pause(1);
     host_audio_pause_devices(1);
     PauseMenu menu = {0};menu.binding_capture=-1;
+    menu.continuing = continuing;
     menu.frame_width = w;
     menu.frame_height = h;
     GLint program, read_fbo, draw_fbo, unpack;
@@ -2602,7 +2615,8 @@ static int hotd4_pause_loop(int w, int h)
         SDL_SetWindowGrab(g_win.win, SDL_FALSE);
         SDL_ShowCursor(SDL_ENABLE);
         raw_suspended=1;raw_release();
-        fprintf(stderr, "[pause] opened at frame %u\n", g_frame);
+        fprintf(stderr, "[%s] opened at frame %u\n", continuing ? "continue" : "pause", g_frame);
+        int continue_click = 0;
         pause_draw(&menu);
         for (;;) {
             SDL_Event event;
@@ -2614,6 +2628,7 @@ static int hotd4_pause_loop(int w, int h)
             if (input_gamepad_active && event.type==SDL_CONTROLLERBUTTONDOWN) {
                 SDL_Keycode key=SDLK_UNKNOWN;
                 switch(event.cbutton.button){
+                case SDL_CONTROLLER_BUTTON_START:if (continuing) key=SDLK_RETURN;break;
                 case SDL_CONTROLLER_BUTTON_A:key=SDLK_RETURN;break;
                 case SDL_CONTROLLER_BUTTON_B:case SDL_CONTROLLER_BUTTON_BACK:key=SDLK_ESCAPE;break;
                 case SDL_CONTROLLER_BUTTON_DPAD_UP:key=SDLK_UP;break;
@@ -2706,6 +2721,9 @@ static int hotd4_pause_loop(int w, int h)
             if (event.type == SDL_WINDOWEVENT &&
                 (event.window.event == SDL_WINDOWEVENT_EXPOSED || event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED))
                 redraw = 1;
+            /* A trigger held during the last hit cannot select an option on release. */
+            if (continuing && event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT)
+                continue_click = pause_row_at(&menu, g_win.win, event.button.x, event.button.y) + 1;
             if (event.type == SDL_MOUSEMOTION || event.type == SDL_MOUSEBUTTONUP) {
                 int mouse_x = event.type == SDL_MOUSEMOTION ? event.motion.x : event.button.x;
                 int mouse_y = event.type == SDL_MOUSEMOTION ? event.motion.y : event.button.y;
@@ -2713,12 +2731,14 @@ static int hotd4_pause_loop(int w, int h)
                 if (row >= 0) {
                     redraw = menu.selected != row;
                     menu.selected = row;
-                    activate = event.type == SDL_MOUSEBUTTONUP && event.button.button == SDL_BUTTON_LEFT;
+                    activate = event.type == SDL_MOUSEBUTTONUP && event.button.button == SDL_BUTTON_LEFT &&
+                               (!continuing || continue_click == row + 1);
                 }
             }
             if (event.type == SDL_KEYDOWN) {
                 SDL_Keycode key = event.key.keysym.sym;
                 if ((key == SDLK_ESCAPE || hc_matches(HC_PAUSE,key)) && !event.key.repeat) {
+                    if (continuing) { action = MAIN_MENU; break; }
                     if (!menu.settings_page) break;
                     menu.selected=menu.settings_page==6?(hotd4_special_menu()?7:8):menu.settings_page==2?(hotd4_special_menu()?8:9):menu.settings_page==3?ACHIEVEMENTS:SETTINGS;
                     menu.settings_page=(menu.settings_page==2 || menu.settings_page==6)?1:0;
@@ -2729,7 +2749,8 @@ static int hotd4_pause_loop(int w, int h)
                     redraw = 1;
                 } else if (key == SDLK_LEFT || key == SDLK_RIGHT) {
                     delta = key == SDLK_LEFT ? -1 : 1;
-                } else if ((key == SDLK_RETURN || key == SDLK_KP_ENTER || key == SDLK_SPACE) && !event.key.repeat) {
+                } else if ((key == SDLK_RETURN || key == SDLK_KP_ENTER || key == SDLK_SPACE ||
+                            (continuing && (hc_matches(ACT_START1,key) || hc_matches(ACT_START2,key)))) && !event.key.repeat) {
                     activate = 1;
                 }
             }
@@ -2779,6 +2800,7 @@ static int hotd4_pause_loop(int w, int h)
                     redraw = 1;
                 }
             } else if (activate) {
+                if (continuing) { action = menu.selected ? MAIN_MENU : RESUME; break; }
                 if(hotd4_special_menu() && menu.selected==3){action=MAIN_MENU;break;}
                 if (menu.selected == PHOTO_MODE) {
                     menu.photo = menu.photo_guide = 1;
@@ -2908,9 +2930,12 @@ static void frame_gl(void *arg)
         }
 
 #ifdef HOTD4_DESKTOP_PAUSE
-        if (g_pause_requested) {
+        int continuing = SDL_AtomicGet(&special_continue_pending);
+        if (g_pause_requested || continuing) {
             g_pause_requested = 0;
-            int action = hotd4_pause_loop(win_w, win_h);
+            int action = hotd4_pause_loop(win_w, win_h, continuing);
+            if (continuing && action != PAUSE_UNAVAILABLE)
+                SDL_AtomicSet(&special_continue_pending, 0);
             if (action == RESTART) exit(74);
             if (action == MAIN_MENU) exit(0);
             if (action == RESUME) {

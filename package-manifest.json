@@ -7,15 +7,15 @@
     },
     {
       "path": "BUILD-VERIFICATION.md",
-      "sha256": "0599dc667c4f01b189bd9fe8b56dc7c865c150519f16dc5ec63e6ea91810e031"
+      "sha256": "d5800b908ed993dd7b7a15316a6aef94c31eb88d834fa22ab6ee2abc785452a6"
     },
     {
       "path": "README.md",
-      "sha256": "ba923907f52252def7667d892a2934a0f04a1acf2fbd95a7b44f355e80e32e81"
+      "sha256": "f2b52a5d04c6786b9ebd31637169b9072b45e453ab3a23fb446e229eb79a3dd4"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "9b808a396c8b954fd703d2c1dd18509312ec31ca37c2c86932c0c55617316e51"
+      "sha256": "c9c2740a8356d14554a37c4951ab08127984e0879bbd5591b7cec029dfc540ea"
     },
     {
       "path": "Setup.cmd",
@@ -51,7 +51,7 @@
     },
     {
       "path": "source/games/hotd4sp/src/special_home.h",
-      "sha256": "58c70e20eae6ab03cdeffd3b58d180d122153449ce66928063145de3792d236d"
+      "sha256": "a1eba35f7b0caba0566ab0d1b36506b8a32351be9318b47a1876b16834260f23"
     },
     {
       "path": "source/lindberghrecomp/CMakeLists.txt",
@@ -267,7 +267,7 @@
     },
     {
       "path": "source/lindberghrecomp/src/runtime/host_sdl.c",
-      "sha256": "836abf3562e02706e8408546101a267195a179c579abcfdd4d7dfe0687e15398"
+      "sha256": "b7642594b7751cc61539d02bd859da9232ed12385ccf37a6540ff9e600a06829"
     },
     {
       "path": "source/lindberghrecomp/src/runtime/host_settings.c",
@@ -1483,7 +1483,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "76945ee32e51e27b655b3c69e20ebd77c038bae4a4693d891a390dc8d4745391"
+      "sha256": "261984cea5fee40834837484e310e4529728bfc0702097becfdf0dd239217901"
     },
     {
       "path": "ui/hotd-update.ps1",
@@ -1515,7 +1515,7 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "967e6ef5b04c7065c4219e4400a28366dde0d8dd0f21b1dfa8a90f1dc1c81762"
+      "sha256": "616082ecf5b75a22305b84078628804904cdca9709cecfd73fc666707580344e"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",

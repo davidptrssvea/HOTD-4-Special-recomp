@@ -1,11 +1,15 @@
 /* The attraction sends damage to the whole cabinet. In Home mode each hit
  * costs one life to a participating seat, alternating between eligible seats.
  * The native damage path still handles hit effects, invulnerability and the
- * final Game Over. These rules operate on the supported Special arcade ELF. */
+ * final Game Over when Free Play is disabled. These rules operate on the supported Special arcade ELF. */
 enum { HOME_START_LIVES = 3 };
 static unsigned home_lives[2], home_players, home_next_hit;
 static int home_active;
 static SDL_atomic_t home_hud;
+
+/* Hand the decision to the SDL frame boundary. Only the game thread
+ * changes seat lives and native health. */
+extern void host_special_continue(void);
 
 void L_080C1396(CPU *c);
 void L_0819B506(CPU *c);
@@ -62,14 +66,17 @@ static void h_home_damage(CPU *c)
     uint32_t health = manager + 0x40;
     uint32_t saved_health = rd32(health);
     unsigned remaining = home_lives[0] + home_lives[1];
-    /* Exclude the other seat from native damage and hit reactions. Pass a
-     * lethal native health value only for the last life across both seats. */
+    /* Keep the native run alive until the player accepts or quits. A
+     * rejected hit (e.g. invulnerability) must not open the prompt. */
+    int offer_continue = remaining == 1 && gameplay_free_play();
+    int lethal = remaining == 1 && !offer_continue;
+    unsigned before_hit = lethal ? 1u : 100u;
     wr32(other_state, 0);
-    wr32(health, remaining == 1 ? 1 : 100);
+    wr32(health, before_hit);
     push32(c, ret);
     L_080C1396(c);
-    int hit = c->eax && rd32(health) != (remaining == 1 ? 1u : 100u);
-    wr32(other_state, hit && remaining == 1 && saved_state ? 10u : saved_state);
+    int hit = c->eax && rd32(health) != before_hit;
+    wr32(other_state, hit && lethal && saved_state ? 10u : saved_state);
     if (!hit) {
         wr32(health, saved_health);
         return;
@@ -77,7 +84,13 @@ static void h_home_damage(CPU *c)
 
     --home_lives[target];
     home_next_hit = target ^ 1;
-    if (remaining > 1) {
+    if (offer_continue) {
+        for (unsigned seat = 0; seat < 2; ++seat)
+            if (home_players & (1u << seat)) home_lives[seat] = HOME_START_LIVES;
+        wr32(health, rd32(manager + 0x3c));
+        SDL_AtomicSet(&home_hud, home_hud_snapshot());
+        host_special_continue();
+    } else if (remaining > 1) {
         unsigned capacity = HOME_START_LIVES * (home_players == 3 ? 2 : 1);
         unsigned max_life = rd32(manager + 0x3c);
         unsigned life = (max_life * (remaining - 1) + capacity - 1) / capacity;

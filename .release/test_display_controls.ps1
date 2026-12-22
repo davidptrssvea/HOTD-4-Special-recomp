@@ -44,6 +44,7 @@ foreach($edition in @($edition)){
  $script:Expected='0';$script:Choose='1'
  $script:Inspect={
   param($w,$ui,$show)
+  if($edition -eq 'Special' -and ($w.Topmost -or $w.WindowState -ne 'Normal' -or $w.WindowStyle -eq 'None')){throw 'Special launcher must open in a regular window'}
   $w.Topmost=$false;$w.ShowActivated=$false;$w.Left=-20000;$w.Top=-20000;$w.Width=1280;$w.Height=720
   $w.Show();$w.UpdateLayout()
   if($edition -eq 'EX'){Click $ui.Options;Click $ui.ArcadeOpen}
@@ -92,12 +93,17 @@ foreach($edition in @($edition)){
    if([IO.File]::ReadAllText($aspectPref).Trim() -ne $(if($script:Choose -eq '1'){'4:3'}else{'16:9'})){throw "$edition Settings did not save aspect"}
    & $show 'InputPage';$w.UpdateLayout()
   }
+  if($edition -eq 'Special'){
+   if($script:Choose -eq '0' -and $ui.MouseGrab.IsChecked){throw 'Mouse lock was enabled again after reopening Settings'}
+   $ui.MouseGrab.IsChecked=$script:Choose -eq '0'
+  }
   foreach($item in $ui.VSync.Items){if([string]$item.Tag -eq $script:Choose){$ui.VSync.SelectedItem=$item}}
   $ui.VSync.BringIntoView();$w.UpdateLayout()
   $b=if($edition -eq 'EX'){$ui.GraphicsBack}else{$ui.SaveInput}
   $pt=$b.TranslatePoint([Windows.Point]::new(0,0),$w.Content)
   if($pt.Y -lt 0 -or $pt.Y+$b.ActualHeight -gt 720){throw "$edition bottom action is clipped"}
   if($edition -eq 'EX'){Click $ui.GraphicsBack;Click $ui.Save}else{Click $ui.SaveInput}
+  if($edition -eq 'Special' -and [IO.File]::ReadAllText($ini) -notmatch "(?m)^\s*mouse_grab\s*=\s*$($script:Expected)\s*$"){throw 'Mouse lock did not save'}
   if([IO.File]::ReadAllText($pref).Trim() -ne $script:Choose){throw "$edition V-sync did not save $script:Choose"}
   if($edition -ne 'EX' -and [IO.File]::ReadAllText($aspectPref).Trim() -ne $(if($script:Choose -eq '1'){'4:3'}else{'16:9'})){throw "$edition aspect did not save"}
   & $show $(if($edition -eq 'EX'){'DevicesPage'}else{'InputPage'})
