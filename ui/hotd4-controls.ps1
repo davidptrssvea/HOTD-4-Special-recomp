@@ -51,6 +51,7 @@ function Write-Hotd4Controls([string]$RecompDir,$Values){
     }
     $text="HOTD4-CONTROLS-1`n";foreach($row in Get-Hotd4ControlCatalog){$text+="$($row[0]) $($Values[$row[0]])`n"}
     $dest=Join-Path $RecompDir 'controls-profile.txt';$temp=$dest+'.new'
+    if([IO.File]::Exists($dest) -and [IO.File]::ReadAllText($dest) -ceq $text){return}
     [IO.File]::WriteAllText($temp,$text,[Text.UTF8Encoding]::new($false))
     if([IO.File]::Exists($dest)){[IO.File]::Replace($temp,$dest,$dest+'.last-save.bak')}else{[IO.File]::Move($temp,$dest)}
 }

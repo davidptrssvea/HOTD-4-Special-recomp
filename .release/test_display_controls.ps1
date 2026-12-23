@@ -47,6 +47,36 @@ foreach($edition in @($edition)){
   if($edition -eq 'Special' -and ($w.Topmost -or $w.WindowState -ne 'Normal' -or $w.WindowStyle -eq 'None')){throw 'Special launcher must open in a regular window'}
   $w.Topmost=$false;$w.ShowActivated=$false;$w.Left=-20000;$w.Top=-20000;$w.Width=1280;$w.Height=720
   $w.Show();$w.UpdateLayout()
+  # Opening and leaving Graphics/Input alone must not write even a temporary file.
+  $watch=[IO.FileSystemWatcher]::new($fixture)
+  $watch.IncludeSubdirectories=$true
+  $events=[Collections.Concurrent.ConcurrentQueue[string]]::new()
+  $hooks=@()
+  try {
+   foreach($kind in 'Created','Changed','Renamed','Deleted'){
+    $hooks+=Register-ObjectEvent $watch $kind -MessageData $events -Action { $event.MessageData.Enqueue($event.SourceEventArgs.FullPath) }
+   }
+   $watch.EnableRaisingEvents=$true
+   for($pass=0;$pass -lt 3;$pass++){
+    Click $ui.Options
+    if($edition -eq 'EX'){Click $ui.GraphicsOpen;Click $ui.GraphicsBack}
+    else{Click $ui.InputOptions;Click $ui.InputBack}
+    Click $ui.OptionsBack
+    $w.UpdateLayout()
+   }
+   Start-Sleep -Milliseconds 200
+   if(!$events.IsEmpty){throw "Unexpected file activity during navigation: $($events.ToArray() -join ', ')"}
+   Write-Host "$edition Settings > Graphics > Back > Back: no writes"
+   # Positive control so a broken watcher cannot produce a passing result.
+   $probe=Join-Path $fixture 'test-watcher.tmp'
+   [IO.File]::WriteAllText($probe,'test')
+   [IO.File]::Delete($probe)
+   for($n=0;$n -lt 30 -and $events.IsEmpty;$n++){Start-Sleep -Milliseconds 50}
+   if($events.IsEmpty){throw 'File watcher did not see its test write'}
+  } finally {
+   $watch.Dispose()
+   foreach($hook in $hooks){Unregister-Event -SourceIdentifier $hook.Name; Remove-Job $hook}
+  }
   if($edition -eq 'EX'){Click $ui.Options;Click $ui.ArcadeOpen}
   else{& $show 'OptionsPage';Click $ui.GameplayOpen}
   $w.UpdateLayout()
@@ -63,6 +93,8 @@ foreach($edition in @($edition)){
 
   & $show $(if($edition -eq 'EX'){'GraphicsPage'}else{'OptionsPage'})
   $w.UpdateLayout()
+  $localTag=[IO.File]::ReadAllText((Join-Path $fixture 'hotd-update-version.txt')).Trim()
+  if($localTag -match '-beta' -and $w.FindName('InstalledVersion').Text -ne "Installed version $localTag"){throw 'Preview version is missing'}
   if(!$w.FindName('Updates')){
    $updates=@($ui.MainPage.Children | Where-Object { $_.Name -eq 'Updates' })
    if($updates.Count -ne 1){throw "$edition updater did not initialize"}
@@ -103,6 +135,16 @@ foreach($edition in @($edition)){
   $pt=$b.TranslatePoint([Windows.Point]::new(0,0),$w.Content)
   if($pt.Y -lt 0 -or $pt.Y+$b.ActualHeight -gt 720){throw "$edition bottom action is clipped"}
   if($edition -eq 'EX'){Click $ui.GraphicsBack;Click $ui.Save}else{Click $ui.SaveInput}
+  # Verify that a repeated Save works even when Windows denies writes.
+  $guards=@()
+  try {
+   foreach($file in Get-ChildItem -LiteralPath $fixture -File | Where-Object Extension -in '.ini','.txt'){
+    $guards+=[IO.File]::Open($file.FullName,'Open','Read','Read')
+   }
+   if($edition -eq 'EX'){Click $ui.Options;Click $ui.Save}
+   else{Click $ui.InputOptions;Click $ui.SaveInput}
+   if($edition -eq 'EX' -and $ui.SettingsStatus.Text){throw $ui.SettingsStatus.Text}
+  }finally{foreach($guard in $guards){$guard.Dispose()}}
   if($edition -eq 'Special' -and [IO.File]::ReadAllText($ini) -notmatch "(?m)^\s*mouse_grab\s*=\s*$($script:Expected)\s*$"){throw 'Mouse lock did not save'}
   if([IO.File]::ReadAllText($pref).Trim() -ne $script:Choose){throw "$edition V-sync did not save $script:Choose"}
   if($edition -ne 'EX' -and [IO.File]::ReadAllText($aspectPref).Trim() -ne $(if($script:Choose -eq '1'){'4:3'}else{'16:9'})){throw "$edition aspect did not save"}

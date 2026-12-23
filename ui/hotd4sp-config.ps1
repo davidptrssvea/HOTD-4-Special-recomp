@@ -13,6 +13,7 @@ function Write-Hotd4SPConfig([string]$Directory,[hashtable]$Changes) {
         }else{$lines.Add($line)}
     }}
     foreach($key in ($remaining.Keys | Sort-Object)){$lines.Add("$key = $($remaining[$key])")}
+    if([IO.File]::Exists($path) -and [Linq.Enumerable]::SequenceEqual([IO.File]::ReadAllLines($path),$lines.ToArray())){return}
     $tmp=$path+'.new';[IO.File]::WriteAllLines($tmp,$lines,[Text.UTF8Encoding]::new($false))
     if([IO.File]::Exists($path)){[IO.File]::Replace($tmp,$path,$path+'.last-save.bak')}else{[IO.File]::Move($tmp,$path)}
 }

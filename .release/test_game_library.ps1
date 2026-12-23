@@ -64,6 +64,9 @@ Write-Fixture $library 'corrupt json'
 Assert ((@(Get-HotdLibraryInstallations $normal Normal).Game -join ',') -eq 'Normal,Special,EX') 'Setup history recovery failed'
 Register-Hotd4Installation $scarlet Scarlet
 Register-Hotd4Installation $normal Normal
+# An unchanged registration must not even open the writer lock.
+$held=[IO.File]::Open($library+'.lock','OpenOrCreate','ReadWrite','None')
+try { Register-Hotd4Installation $normal Normal } finally { $held.Dispose() }
 Assert ((Read-Hotd4Library).Scarlet -eq $scarlet -and (Read-Hotd4Library).Normal -eq $normal) 'Registration lost an edition'
 
 $legacy=New-Fixture (Join-Path $test 'older Scarlet') Scarlet -Legacy

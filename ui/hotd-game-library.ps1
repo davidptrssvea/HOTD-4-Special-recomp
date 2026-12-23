@@ -123,6 +123,9 @@ function global:Register-Hotd4Installation {
           [string]$LibraryFile=(Get-HotdLibraryPath))
     $installation=Resolve-Hotd4Installation $RecompDir $Game
     if (!$installation) { throw 'Select a complete HOTD installation with its launcher and game data.' }
+    # A registered game needs only a read. Recheck under the lock before changing the library.
+    $known=Read-Hotd4Library $LibraryFile
+    if ($known[$Game] -ceq $installation.App) { return }
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($LibraryFile))
     $lock=$null
     $pending=$LibraryFile+'.'+[Guid]::NewGuid().ToString('N')+'.tmp'

@@ -592,14 +592,15 @@ function Add-HotdUpdater($Window, $MainPage, [string]$App, [string]$Edition) {
         Write-Verbose $_.Exception.Message
     }
     $installed = ConvertTo-HotdVersion $tag
+    $showTag = $installed -or $tag -cmatch '^v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}-beta\.[0-9]{1,4}$'
     $versionLabel = $Window.FindName('InstalledVersion')
     if ($versionLabel) {
-        $versionLabel.Text = if ($installed) { "Installed version $tag" } else { 'Installed version unknown' }
+        $versionLabel.Text = if ($showTag) { "Installed version $tag" } else { 'Installed version unknown' }
         $versionLabel.Visibility = 'Visible'
     }
     $button = [Windows.Controls.Button]::new()
     $button.Name = 'Updates'
-    $button.Content = if ($installed) { "Updates ($tag)" } else { 'Updates' }
+    $button.Content = if ($showTag) { "Updates ($tag)" } else { 'Updates' }
     $button.Height = 34
     $button.FontSize = 15
     $button.Margin = [Windows.Thickness]::new(0,0,0,6)
@@ -630,7 +631,7 @@ function Add-HotdUpdater($Window, $MainPage, [string]$App, [string]$Edition) {
         $dialog.WindowStartupLocation='CenterOwner'; $dialog.ShowInTaskbar=$false
         $panel=[Windows.Controls.DockPanel]::new(); $panel.Margin=[Windows.Thickness]::new(18)
         $heading=[Windows.Controls.TextBlock]::new()
-        $heading.Text = "Installed: $(if ($installed) {$tag} else {'unknown'})     Latest: $($release.tag_name)"
+        $heading.Text = "Installed: $(if ($showTag) {$tag} else {'unknown'})     Latest: $($release.tag_name)"
         if ($installed -and $latest -gt $installed) {
             $heading.Text += "`nThe installer builds locally, keeps your settings and reopens the menu."
         }
@@ -687,7 +688,7 @@ function Add-HotdUpdater($Window, $MainPage, [string]$App, [string]$Edition) {
             $state.Release=$release
             $button.Content=if ($installed -and (& $parseVersion $release.tag_name) -gt $installed) {
                 "Update available ($($release.tag_name))"
-            } elseif ($installed) { "Updates ($tag)" } else { "Updates ($($release.tag_name))" }
+            } elseif ($showTag) { "Updates ($tag)" } else { "Updates ($($release.tag_name))" }
         } catch { $button.Content='Updates unavailable. Retry' }
         $state.Task=$null
         if ($state.Requested -and $state.Release) { $state.Requested=$false; & $showRelease }

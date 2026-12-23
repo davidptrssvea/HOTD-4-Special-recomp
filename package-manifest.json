@@ -15,7 +15,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "cfd048a13f4f0126b66ba1054079285af935c52ba94a998679c9035ab642ca58"
+      "sha256": "af0d711f14dec3f63f4aea8dfd6422285cedd37ea195f9861e7d23b8b606b3eb"
     },
     {
       "path": "Setup.cmd",
@@ -1479,19 +1479,19 @@
     },
     {
       "path": "ui/hotd-game-library.ps1",
-      "sha256": "a338418f8baa8a250f5b75e31db9e4a7c56e723ba00cc28329bc3419947274e6"
+      "sha256": "ed3a7d81a23ec710074f4bacd3d360ed401d65fba81e0e8f6af7ea5b8c1ba51e"
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "05d8395553eecc0fff10f68b35f35eb0dd055307d257fb582436e242bb3035ee"
+      "sha256": "83dca2a85d22d21b330bffb8642be504dc165cc549e579d0c4fa5b153fb7a96e"
     },
     {
       "path": "ui/hotd-update.ps1",
-      "sha256": "38cf0a4c4ef89906d2f0a6dc6744ccc32bb721d627142f4d6156db17e7bc8e46"
+      "sha256": "67bcaea253e73ae2a51da6533a8b27ab55c9d9b9868b52be925c4aff95960ab1"
     },
     {
       "path": "ui/hotd4-controls.ps1",
-      "sha256": "cc6dea79e99161bf8a409b53b3c0bee0e1fd83a53fa7e27acbc61d1563ccc15e"
+      "sha256": "5e5eacce85c3a66a80872adaef04619c2f672b07597202928224ee31807f3f50"
     },
     {
       "path": "ui/hotd4-display.ps1",
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "ui/hotd4sp-config.ps1",
-      "sha256": "83a6490e37abc60dc6f5f2f78fe3fb9cd5e9d65de7eec9b9a93555892b002323"
+      "sha256": "8470911a048eb973b034e272a71e28eb8cc16adae10de502af3cad1b199a304a"
     },
     {
       "path": "ui/hotd4sp-launcher.ps1",
@@ -1515,7 +1515,7 @@
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",
-      "sha256": "95c1836a778ae23f11d7f931e234f2d7af5b29afac87458572bb3dfaf3d961a7"
+      "sha256": "26bd5c3ab36bff258f249269ff667f69c3d4946ecef275f74d6c1dc662a5913f"
     },
     {
       "path": "ui/launch_hotd4sp.ps1",

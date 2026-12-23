@@ -1,4 +1,20 @@
 ﻿. (Join-Path $PSScriptRoot 'hotd-game-library.ps1')
+function Read-LauncherBitmap([string]$Path) {
+    $stream=[IO.File]::OpenRead($Path)
+    try {
+        $bitmap=[Windows.Media.Imaging.BitmapImage]::new()
+        $bitmap.BeginInit()
+        $bitmap.CacheOption='OnLoad'
+        $bitmap.StreamSource=$stream
+        $bitmap.EndInit()
+        $bitmap.Freeze()
+        return $bitmap
+    } finally { $stream.Dispose() }
+}
+function Write-LauncherProfile([string]$Path,[string]$Text) {
+    if ([IO.File]::Exists($Path) -and [string]::Equals([IO.File]::ReadAllText($Path),$Text,[StringComparison]::Ordinal)) { return }
+    [IO.File]::WriteAllText($Path,$Text)
+}
 function Show-Hotd4SPStartMenu {
     param(
         [Parameter(Mandatory)] [string] $RecompDir,
@@ -390,7 +406,7 @@ function Show-Hotd4SPStartMenu {
         $background = Join-Path $RecompDir 'hotd4sp-menu.jpg'
     }
     if ([IO.File]::Exists($background)) {
-        $brush = [Windows.Media.ImageBrush]::new([Windows.Media.Imaging.BitmapImage]::new([uri]$background))
+        $brush = [Windows.Media.ImageBrush]::new((Read-LauncherBitmap $background))
         $brush.Stretch = 'UniformToFill'
         $brush.AlignmentX = 'Left'
         $brush.Viewbox = [Windows.Rect]::new(0.12, 0.03, 0.82, 0.89)
@@ -718,7 +734,7 @@ function Show-Hotd4SPStartMenu {
             if($nativePreview.Ready){$controls.CrosshairPreviewImage.Source=[Hotd4NativeCrosshair]::Preview($RecompDir,0,[int]$nativePreview.Tick,[int]$size,[int]$color)}
             else {$controls.CrosshairPreviewImage.Source=$null}
         } elseif ([IO.File]::Exists($asset)) {
-            $controls.CrosshairPreviewImage.Source = [Windows.Media.Imaging.BitmapImage]::new([uri]$asset)
+            $controls.CrosshairPreviewImage.Source = (Read-LauncherBitmap $asset)
         }
         $controls.CrosshairPreviewLabel.Text = "$($controls.CrosshairStyle.SelectedItem.Content) · $size % · $($controls.CrosshairColor.SelectedItem.Content)"
     }
@@ -768,21 +784,21 @@ function Show-Hotd4SPStartMenu {
     $controls.GameplayBack.Add_Click({& $showPage 'OptionsPage'})
     $controls.SaveGameplay.Add_Click({
         foreach($name in $arcadeProfiles.Keys){
-            [IO.File]::WriteAllText((Join-Path $RecompDir $arcadeProfiles[$name]),[string][int][bool]$controls[$name].IsChecked)
+            Write-LauncherProfile (Join-Path $RecompDir $arcadeProfiles[$name]) ([string][int][bool]$controls[$name].IsChecked)
         }
-        if($controls.SoloPlayer.IsEnabled){[IO.File]::WriteAllText($soloPath,[string]$controls.SoloPlayer.SelectedItem.Tag)}
-        foreach($field in $gameplayPaths.Keys){[IO.File]::WriteAllText($gameplayPaths[$field],[string]$controls[$field].SelectedItem.Tag)}
+        if($controls.SoloPlayer.IsEnabled){Write-LauncherProfile $soloPath ([string]$controls.SoloPlayer.SelectedItem.Tag)}
+        foreach($field in $gameplayPaths.Keys){Write-LauncherProfile $gameplayPaths[$field] ([string]$controls[$field].SelectedItem.Tag)}
         & $showPage 'OptionsPage'
     })
     $controls.InputOptions.Add_Click({ & $showPage 'InputPage' })
     $controls.InputBack.Add_Click({ & $showPage 'OptionsPage' })
     $controls.SaveInput.Add_Click({
-        [IO.File]::WriteAllText((Join-Path $RecompDir 'low-latency.txt'),[string][int]$controls.LowLatency.IsChecked)
+        Write-LauncherProfile (Join-Path $RecompDir 'low-latency.txt') ([string][int]$controls.LowLatency.IsChecked)
         foreach($field in @($inputFields | Where-Object { $_ -ne 'Aspect' })) {
             $selected = [string]$controls[$field].SelectedItem.Tag
             if ($field -in 'MouseSpeed','MouseSmoothing' -and $selected -eq $inputState[$field]) { continue }
             $inputState[$field] = $selected
-            [IO.File]::WriteAllText($inputPaths[$field], $selected)
+            Write-LauncherProfile $inputPaths[$field] ($selected)
         }
         Write-Hotd4SPConfig $RecompDir @{af=[string]$controls.Anisotropy.SelectedItem.Tag;volume=[string]$controls.Volume.SelectedItem.Tag;muted=[int]([string]$controls.Volume.SelectedItem.Tag -eq '0');mouse_grab=[int][bool]$controls.MouseGrab.IsChecked;leave_reload=[int][bool]$controls.LeaveReload.IsChecked;raw_mouse=[int]($inputState.InputMode -eq '1');mouse_sens=$inputState.MouseSpeed;aa=$inputState.AntiAliasing}
         & $showPage 'OptionsPage'
@@ -799,8 +815,8 @@ function Show-Hotd4SPStartMenu {
     $controls.OptionsBack.Add_Click( { & $updateSindenBorder; & $showPage 'MainPage'; [void] $controls.Options.Focus() } )
     $controls.Performance720p.Add_Click({
         Write-Hotd4SPConfig $RecompDir @{aa='0';af='1'}
-        [IO.File]::WriteAllText($inputPaths.AntiAliasing, '0')
-        [IO.File]::WriteAllText($resolutionPath, '1280x720')
+        Write-LauncherProfile $inputPaths.AntiAliasing ('0')
+        Write-LauncherProfile $resolutionPath ('1280x720')
         $inputState.AntiAliasing = '0'
         $controls.AntiAliasing.SelectedIndex = 0
         $controls.Anisotropy.SelectedIndex = 0
@@ -817,23 +833,23 @@ function Show-Hotd4SPStartMenu {
         }
         Write-Hotd4SPConfig $RecompDir @{crosshair=[int][bool]$controls.CrosshairEnabled.IsChecked}
         $inputState.Aspect = [string]$controls.Aspect.SelectedItem.Tag
-        [IO.File]::WriteAllText($inputPaths.Aspect, $inputState.Aspect)
+        Write-LauncherProfile $inputPaths.Aspect ($inputState.Aspect)
         $state.Resolution = $resolution
         $state.DisplayMode = [string]$controls.DisplayMode.SelectedItem
         $state.Hud = [string] $controls.Hud.SelectedItem.Tag
-        [IO.File]::WriteAllText($resolutionPath, $state.Resolution)
-        [IO.File]::WriteAllText($displayModePath, $state.DisplayMode)
-        [IO.File]::WriteAllText($hudPath, $state.Hud)
+        Write-LauncherProfile $resolutionPath ($state.Resolution)
+        Write-LauncherProfile $displayModePath ($state.DisplayMode)
+        Write-LauncherProfile $hudPath ($state.Hud)
         $state.CrosshairColor = [string] $controls.CrosshairColor.SelectedItem.Tag
-        [IO.File]::WriteAllText($crosshairColorPath, $state.CrosshairColor)
+        Write-LauncherProfile $crosshairColorPath ($state.CrosshairColor)
         $state.CrosshairSize = [string] $controls.CrosshairSize.SelectedItem.Tag
-        [IO.File]::WriteAllText($crosshairSizePath, $state.CrosshairSize)
+        Write-LauncherProfile $crosshairSizePath ($state.CrosshairSize)
         $state.Crosshair = [string] $controls.CrosshairStyle.SelectedItem.Tag
-        [IO.File]::WriteAllText($crosshairPath, $state.Crosshair)
+        Write-LauncherProfile $crosshairPath ($state.Crosshair)
         $state.Sinden = [string] $controls.Sinden.SelectedItem.Tag
         $state.SindenWidth=[string]$controls.SindenWidth.SelectedItem.Tag
-        [IO.File]::WriteAllText($sindenWidthPath,$state.SindenWidth)
-        [IO.File]::WriteAllText($sindenPath, $state.Sinden)
+        Write-LauncherProfile $sindenWidthPath ($state.SindenWidth)
+        Write-LauncherProfile $sindenPath ($state.Sinden)
         & $updateSindenBorder
         & $showPage 'MainPage'
         [void] $controls.Options.Focus()
