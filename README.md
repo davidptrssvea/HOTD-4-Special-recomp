@@ -22,6 +22,8 @@ Keep the data folder if you move or reinstall the launcher. Standalone Setup sti
 
 **Windows OpenXR setup.** Select **Yes** when Setup asks to build the optional VR version. If the MINGW64 SDK is missing, Setup downloads the archived MSYS2 OpenXR SDK 1.1.62-1, verifies its size and SHA-256, and installs it in the builder's isolated toolchain. A complete existing SDK is reused. For desktop only, select **No**. Playing in VR requires a compatible headset and an active OpenXR runtime.
 
+**Windows startup errors.** If the launcher reports -1073741502 (0xC0000142), check `HOTD4SP_Recomp/hotd4sp-last-run.log` for the local SDL file versions. The same failure may appear as 3221225794 during menu background generation. The SDL2 compatibility layer needs the matching SDL3.dll beside the game executable. Native SDL2 can work without it. Run `Setup.cmd -RepairTools` from the latest builder and select the existing installation folder and the same storage options. This preserves the old tool cache as a backup and downloads fresh tools. Avoid DLLs from attachments.
+
 ## Support the project
 
 Enjoying The House of the Dead 4 Special? If you'd like to help me keep testing co-op controls and VR setups, you can [buy me a coffee on Ko-fi](https://ko-fi.com/sveakungen). Contributions are optional. Thanks for playing and sharing your feedback!

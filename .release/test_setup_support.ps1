@@ -44,7 +44,7 @@ if(!(Get-BuilderToolProblems (Join-Path $test 'empty-cache'))){throw 'Missing to
 # An incomplete CMake installation must never count as a usable OpenXR SDK.
 $xr=Join-Path $test 'openxr'
 $fixture=@('bin/libopenxr_loader.dll','lib/libopenxr_loader.dll.a','include/openxr/openxr.h',
-    'include/openxr/openxr_platform.h','lib/cmake/openxr/OpenXRConfig.cmake',
+    'include/openxr/openxr_platform_defines.h','include/openxr/openxr_platform.h','lib/cmake/openxr/OpenXRConfig.cmake',
     'lib/cmake/openxr/OpenXRTargets.cmake','lib/cmake/openxr/OpenXRTargets-release.cmake')
 foreach($part in $fixture){
     $path=Join-Path $xr "mingw64/$part"
@@ -53,11 +53,50 @@ foreach($part in $fixture){
 }
 $count=$script:downloads
 Install-BuilderOpenXR $xr -NoDownload
+$header=Join-Path $xr 'mingw64/include/openxr/openxr_platform_defines.h'
+[IO.File]::Delete($header)
+Assert-Throws {Install-BuilderOpenXR $xr -NoDownload} 'no verified archive'
+[IO.File]::WriteAllText($header,'')
+Assert-Throws {Install-BuilderOpenXR $xr -NoDownload} 'no verified archive'
+[IO.File]::WriteAllText($header,'fixture')
 [IO.File]::Delete((Join-Path $xr 'mingw64/bin/libopenxr_loader.dll'))
 Assert-Throws {Install-BuilderOpenXR $xr -NoDownload} 'no verified archive'
 [IO.File]::WriteAllText((Join-Path $xr 'mingw-w64-x86_64-openxr-sdk-1.1.62-1-any.pkg.tar.zst'),'corrupt')
 Assert-Throws {Install-BuilderOpenXR $xr -NoDownload} 'no verified archive'
 if($count -ne $script:downloads){throw 'Offline OpenXR check tried the network'}
+# Exercise the archive install path without launching bash or contacting MSYS2.
+function Get-VerifiedBuilderArchive($Destination,$ExpectedHash,$ExpectedSize,$Urls){
+    if($ExpectedSize -ne 2019137 -or $ExpectedHash.Length -ne 64 -or $Urls.Count -lt 2){throw 'Missing SDK verification data'}
+}
+function Invoke-Checked($Exe,$Arguments){
+    if($Arguments[2] -ne 'pacman -U --noconfirm /mingw-w64-x86_64-openxr-sdk-1.1.62-1-any.pkg.tar.zst'){throw 'Expected local SDK install'}
+    [IO.File]::WriteAllText((Join-Path $xr 'mingw64/bin/libopenxr_loader.dll'),$script:loader)
+}
+$script:loader=''
+Assert-Throws {Install-BuilderOpenXR $xr} 'installation incomplete: bin/libopenxr_loader.dll'
+$script:loader='fixture'
+Install-BuilderOpenXR $xr
+Install-BuilderOpenXR $xr -NoDownload
+
+# Empty SDL runtime files must trigger repair before any tool probes.
+$bin=Join-Path $tools 'mingw64/bin'
+foreach($part in 'bin/gcc.exe','bin/cmake.exe','bin/ninja.exe','bin/python.exe','bin/objdump.exe','bin/strip.exe',
+    'include/GL/glew.h','include/SDL2/SDL.h','include/AL/al.h','lib/cmake/SDL2/SDL2Config.cmake'){
+    $path=Join-Path $tools "mingw64/$part"
+    [void][IO.Directory]::CreateDirectory((Split-Path $path))
+    [IO.File]::WriteAllText($path,'fixture')
+}
+[IO.File]::WriteAllText((Join-Path $bin 'SDL2.dll'),'')
+if((Get-BuilderToolProblems $tools) -ne 'mingw64/bin/SDL2.dll'){throw 'Empty SDL2 accepted'}
+[IO.File]::WriteAllText((Join-Path $bin 'SDL2.dll'),'SDL3.dll')
+. "$PSScriptRoot/../ui/hotd4sp-config.ps1"
+if((Get-Hotd4SPRuntimeReport $bin) -notmatch 'SDL3.dll absent'){throw 'Missing SDL3 diagnostic'}
+[IO.File]::WriteAllText((Join-Path $bin 'SDL3.dll'),'')
+if((Get-BuilderToolProblems $tools) -notlike '*SDL3.dll*'){throw 'Empty SDL3 accepted'}
+[IO.File]::Copy($native,(Join-Path $bin 'SDL3.dll'),$true)
+$report=Get-Hotd4SPRuntimeReport $bin
+if($report -notmatch 'libiconv-2.dll absent' -or $report -notmatch 'SDL3.dll [1-9][0-9]+ bytes, version [0-9]' -or $report -notmatch '0xC0000142'){throw $report}
+Write-Host 'PASS: offline and staged SDK repair, SDL cache checks and DLL failure report.'
 Write-Host 'PASS: pinned fallback/retries, offline reuse, cache preservation, locks, stderr/exit status, writable accented paths, protected folders and missing tools.'
 # GitHub's PowerShell wrapper forwards LASTEXITCODE from the deliberately
 # failing native-command fixture unless the successful test exits explicitly.

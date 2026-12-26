@@ -1,7 +1,7 @@
-# HOTD4 Special v1.1.23
+# HOTD4 Special v1.1.24
 
-**Artwork** now opens the full menu with a left click. Choose or reset the launcher and settings images independently. **Reset art** still restores the home screen image in one click.
+Windows Setup now repairs an OpenXR cache missing the platform definitions header or containing empty SDK files. Optional VR builds use the verified MSYS2 1.1.62-1 archive even when the SDK is absent from the package index.
 
-Existing users can use the built-in updater. For a fresh install, extract the Local Builder ZIP and run **Setup.cmd**.
+Setup also checks for empty SDL runtime files. If desktop startup fails with 0xC0000142, hotd4sp-last-run.log now records local SDL file sizes and versions. For a fresh tool cache, run Setup.cmd -RepairTools and choose your existing installation folder.
 
-Game files are not included.
+The Local Builder ZIP contains no game files.

@@ -11,11 +11,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "f2b52a5d04c6786b9ebd31637169b9072b45e453ab3a23fb446e229eb79a3dd4"
+      "sha256": "b72d5b2c0b60854ea6b3ca4c78b986afc500e30df470080f01a96c95e032d920"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "cfd048a13f4f0126b66ba1054079285af935c52ba94a998679c9035ab642ca58"
+      "sha256": "120dd4320503093289a887c2694fa2210a8cbc4dc28a9e19069dac7c8cd4f73d"
     },
     {
       "path": "Setup.cmd",
@@ -603,7 +603,7 @@
     },
     {
       "path": "tools/setup_support.ps1",
-      "sha256": "2336d02df5061517e3740c7ce6b242f641eedd577a4808b92152f8e01fa9fc84"
+      "sha256": "0c58ec83fca796de08a692e59a7fe98f8725c3409bdd674fcbb0660e0b3dfb89"
     },
     {
       "path": "ui/Launcher.cs",
@@ -1483,7 +1483,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "05d8395553eecc0fff10f68b35f35eb0dd055307d257fb582436e242bb3035ee"
+      "sha256": "5fa6880071e9a9dd1a962d87acdb1093f1f5ed50c96344188a764a3dfb388b6d"
     },
     {
       "path": "ui/hotd-update.ps1",
@@ -1507,11 +1507,11 @@
     },
     {
       "path": "ui/hotd4sp-config.ps1",
-      "sha256": "83a6490e37abc60dc6f5f2f78fe3fb9cd5e9d65de7eec9b9a93555892b002323"
+      "sha256": "6a1e5600e43c8fb19b3101c170dc421091a580e81fc7894a1ff13e3ef25ca106"
     },
     {
       "path": "ui/hotd4sp-launcher.ps1",
-      "sha256": "4672e0e28baa67d656388a465b8fcd94c1e27148561de45a9ff188aadaf7fced"
+      "sha256": "26fe01f5b1ddeb0691c5f40823312b0ba42a09d5b4efb70c8de2e6e74871e0e6"
     },
     {
       "path": "ui/hotd4sp-startmenu.ps1",

@@ -51,6 +51,9 @@ function Start-Special($Selection,[int]$DesktopWidth,[int]$DesktopHeight) {
             try{
                 $stdout=$process.StandardOutput.ReadToEndAsync();$stderr=$process.StandardError.ReadToEndAsync();$process.WaitForExit();$exitCode=$process.ExitCode
                 $text=$stdout.GetAwaiter().GetResult()+$stderr.GetAwaiter().GetResult()
+                if($exitCode -eq -1073741502){
+                    $text+=[Environment]::NewLine+(Get-Hotd4SPRuntimeReport $recompDir)
+                }
                 [IO.File]::WriteAllText((Join-Path $recompDir 'hotd4sp-last-run.log'),$text,[Text.UTF8Encoding]::new($false))
             }finally{$process.Dispose()}
             [IO.File]::Copy((Join-Path $elfDir 'lindbergh.ini'),(Join-Path $recompDir 'lindbergh.ini'),$true)
