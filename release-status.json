@@ -1,22 +1,22 @@
 {
-  "tag": "v1.1.24",
-  "commit": "39a47e6117aedf5d0c096723eb9b05bccca1be8f",
-  "run_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/actions/runs/51941235128",
+  "tag": "v1.1.25",
+  "commit": "1206c658c72967b17330cf9e34c5c8026ca13baf",
+  "run_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/actions/runs/51946583110",
   "private": false,
   "success": true,
-  "release_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/tag/v1.1.24",
+  "release_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/tag/v1.1.25",
   "assets": [
     {
-      "name": "HOTD4SP-Local-Builder-v1.1.24.zip",
-      "sha256": "53f8038d954396218f1360e85c42badc391d51e0c177086ad0f531d7178c297d",
-      "size": 3553571,
-      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-b425a7b6fc06809e74d6/HOTD4SP-Local-Builder-v1.1.24.zip"
+      "name": "HOTD4SP-Local-Builder-v1.1.25.zip",
+      "sha256": "47d36f19cf4a698b37d2e26585bb246d8ee1b89ce18088679af3498846f14d4f",
+      "size": 3554237,
+      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-23bf208b2775f0c86bc4/HOTD4SP-Local-Builder-v1.1.25.zip"
     },
     {
       "name": "SHA256SUMS.txt",
-      "sha256": "947d7474de5af8321de72f8e5115598c221d1eb2c7142fc4ea8415b8a3ac92ea",
+      "sha256": "75f9279433254c1baaec58cb18859ffa19a9ebe5eb8f53baf5976b3937aac7ab",
       "size": 100,
-      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-b425a7b6fc06809e74d6/SHA256SUMS.txt"
+      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-23bf208b2775f0c86bc4/SHA256SUMS.txt"
     }
   ],
   "prerelease": false
