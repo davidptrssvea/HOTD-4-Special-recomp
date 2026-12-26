@@ -1,7 +1,11 @@
-# HOTD4 Special v1.1.24
+# HOTD4 Special v1.1.25
 
-Windows Setup now repairs an OpenXR cache missing the platform definitions header or containing empty SDK files. Optional VR builds use the verified MSYS2 1.1.62-1 archive even when the SDK is absent from the package index.
+Windows Setup can now retry an installation that previously copied read-only files. This fixes a reproducible cause of the "Permission denied" failure reported in [HOTD4 #21](https://github.com/davidptrssvea/HOTD4-recomp/issues/21).
 
-Setup also checks for empty SDL runtime files. If desktop startup fails with 0xC0000142, hotd4sp-last-run.log now records local SDL file sizes and versions. For a fresh tool cache, run Setup.cmd -RepairTools and choose your existing installation folder.
+- Identical read-only copies are left in place. Changed files are staged before replacement.
+- If replacement fails, Setup preserves the previous file and restores its read-only attribute.
+- The original arcade files stay untouched. Missing source files or a destination that denies write access still require attention.
 
-The Local Builder ZIP contains no game files.
+If Setup previously stopped while copying game data, extract the new Local Builder ZIP and run **Setup.cmd** against the same installation folder with your original extracted files. No reinstall is needed for a working game.
+
+This is a Windows builder update. No game files are included.
