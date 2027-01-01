@@ -1,22 +1,28 @@
 {
-  "tag": "v1.1.25",
-  "commit": "1206c658c72967b17330cf9e34c5c8026ca13baf",
-  "run_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/actions/runs/51946583110",
+  "tag": "v1.1.26",
+  "commit": "de658d8de398a7ff61e1ffa872847b1525022686",
+  "run_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/actions/runs/53194414587",
   "private": false,
   "success": true,
-  "release_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/tag/v1.1.25",
+  "release_url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/tag/v1.1.26",
   "assets": [
     {
-      "name": "HOTD4SP-Local-Builder-v1.1.25.zip",
-      "sha256": "47d36f19cf4a698b37d2e26585bb246d8ee1b89ce18088679af3498846f14d4f",
-      "size": 3554237,
-      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-23bf208b2775f0c86bc4/HOTD4SP-Local-Builder-v1.1.25.zip"
+      "name": "HOTD4SP-Local-Builder-v1.1.26.zip",
+      "sha256": "68414239af7cc606aeafc099a000b05f2d0a33ce61654e2abb65d1f0747ca172",
+      "size": 3555408,
+      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-a8e68bc8e11c8f4dfef5/HOTD4SP-Local-Builder-v1.1.26.zip"
     },
     {
       "name": "SHA256SUMS.txt",
-      "sha256": "75f9279433254c1baaec58cb18859ffa19a9ebe5eb8f53baf5976b3937aac7ab",
-      "size": 100,
-      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-23bf208b2775f0c86bc4/SHA256SUMS.txt"
+      "sha256": "a7fe8400250bf6dcba152988c6d935329abdd52da0e5d8375643342e8e2d906d",
+      "size": 211,
+      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-a8e68bc8e11c8f4dfef5/SHA256SUMS.txt"
+    },
+    {
+      "name": "No-Artwork-HOTD4SP-Local-Builder-v1.1.26.zip",
+      "sha256": "8d36c335c517ab7653d1115dd70e26752af06e485192922f5a7bca9e69b00441",
+      "size": 1057136,
+      "url": "https://github.com/davidptrssvea/HOTD-4-Special-recomp/releases/download/untagged-a8e68bc8e11c8f4dfef5/No-Artwork-HOTD4SP-Local-Builder-v1.1.26.zip"
     }
   ],
   "prerelease": false
