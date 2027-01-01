@@ -1,11 +1,12 @@
-# HOTD4 Special v1.1.25
+# HOTD 4 Special v1.1.26 for Windows
 
-Windows Setup can now retry an installation that previously copied read-only files. This fixes a reproducible cause of the "Permission denied" failure reported in [HOTD4 #21](https://github.com/davidptrssvea/HOTD4-recomp/issues/21).
+Setup now works in folders with square brackets, including paths such as `Arcade [Games]`. This fixes two installation failures in both Standard and No-Artwork.
 
-- Identical read-only copies are left in place. Changed files are staged before replacement.
-- If replacement fails, Setup preserves the previous file and restores its read-only attribute.
-- The original arcade files stay untouched. Missing source files or a destination that denies write access still require attention.
+- Windows PowerShell can download and verify the build tools in these folders.
+- CMake can find the compiler and game target during step 5 of 6. This fixes `ninja: error: unknown target 'hotd4sp'`. Setup uses temporary paths and leaves your original folders in place.
 
-If Setup previously stopped while copying game data, extract the new Local Builder ZIP and run **Setup.cmd** against the same installation folder with your original extracted files. No reinstall is needed for a working game.
+## How to retry
 
-This is a Windows builder update. No game files are included.
+In Sveakungen Arcade, choose **Download & run setup** again. For a standalone installation, extract the new Local Builder ZIP into a fresh folder and run **Setup.cmd**. Select your original game files, the same destination and the same tool storage option. You can keep the brackets.
+
+Working installations do not need a rebuild for this fix. The game and controls are unchanged. No game files are included.

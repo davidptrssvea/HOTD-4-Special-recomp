@@ -15,7 +15,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "d4ee60bc42eec2a095fea334d305dfc1ce8aee243e42e283da21994ee09c8782"
+      "sha256": "92ff9c450fadea8c69af04733c0bc0e20b746ff63bca9c5df44e012c9a75b8cb"
     },
     {
       "path": "Setup.cmd",
@@ -571,11 +571,11 @@
     },
     {
       "path": "tools/build.py",
-      "sha256": "f3fe0eab6ee180ffd3426f87b58bcf2168a7b71f8792b785867d541b4d147093"
+      "sha256": "8568929f55313a6008b8ce54c6d7ce67f45fb1d2bb28e809f3d6125b746fe796"
     },
     {
       "path": "tools/build_support.py",
-      "sha256": "74739ce2f9172ab2e02d9acfb8efc3781f66edd004dc5200fb1e0a1fda2a37bd"
+      "sha256": "e9eaf02d01b5b00f9c06fb05b5c3501a623d8db24adf857414e21fa150664b30"
     },
     {
       "path": "tools/elf-variants.json",
@@ -603,7 +603,7 @@
     },
     {
       "path": "tools/setup_support.ps1",
-      "sha256": "0c58ec83fca796de08a692e59a7fe98f8725c3409bdd674fcbb0660e0b3dfb89"
+      "sha256": "89d4d9551e44d8dceb96966164852c0e25f7e906a9c397b4246efaf1230cf54f"
     },
     {
       "path": "ui/Launcher.cs",
@@ -1483,7 +1483,7 @@
     },
     {
       "path": "ui/hotd-update-version.txt",
-      "sha256": "52e05fccc78b0dd14a147b90a1bbb8d30f790af526bdb7a64c20f12e2f7f9618"
+      "sha256": "33876e24a337d38164c9f21a21207e8e3ded7047b5cdf027076793ef808b5584"
     },
     {
       "path": "ui/hotd-update.ps1",
